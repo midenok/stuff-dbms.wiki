@@ -57,3 +57,6 @@ Executes N times per `#{i}`, once per each record (N is size of UPDATE):
 #19 0x00007f2e0664f6fa in start_thread (arg=0x7f2e07dd4700) at pthread_create.c:333
 #20 0x00007f2e05cfcb5d in clone () at ../sysdeps/unix/sysv/linux/x86_64/clone.S:109
 ```
+
+### Links
+* [Clustered and Secondary Indexes](https://dev.mysql.com/doc/refman/5.7/en/innodb-index-types.html)
