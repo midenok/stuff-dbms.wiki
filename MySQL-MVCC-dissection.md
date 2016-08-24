@@ -5,8 +5,6 @@
 
 Executes once per `#{i}`:
 
-<details> 
-  <summary>Q1: What is the best Language in the World? </summary>
 ```
 #0  trx_undo_page_report_insert (undo_page=0x7f2df6a50000 "", trx=0x7f2dde0f2d78, index=0x7f2dde0c5f78, clust_entry=0x7f2dde0bdff8, mtr=0x7f2e07dd08b0) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0rec.cc:245
 #1  0x0000000000c1ea56 in trx_undo_report_row_operation (flags=0, op_type=1, thr=0x7f2dde1347a8, index=0x7f2dde0c5f78, clust_entry=0x7f2dde0bdff8, update=0x0, cmpl_info=0, rec=0x0, offsets=0x0, roll_ptr=0x7f2e07dd0e00) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0rec.cc:1309
