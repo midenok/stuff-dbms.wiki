@@ -95,6 +95,29 @@ Executes N times per `#{i}`, once per each record (N is size of UPDATE):
 ```
 
 ```
+	ptr = trx_undo_rec_get_pars(undo_rec, &type, &cmpl_info,
+				    &dummy_extern, &undo_no, &table_id);
+
+type: 12
+cmpl_info: 1
+table_id: 20
+
+undo_no: 30
+undo_no: 27
+undo_no: 24
+...
+undo_no: 3 (10-th)
+undo_no: 31
+undo_no: 28
+...
+undo_no: 4 (20-th)
+undo_no: 32
+...
+undo_no: 5 (30-th)
+...
+```
+
+```
 #0  trx_undo_update_rec_get_sys_cols (ptr=0x7fe5ffa37f7d "", trx_id=0x7fe618da8978, roll_ptr=0x7fe618da8980, info_bits=0x7fe618da8990) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0rec.cc:867
 #1  0x0000000000c1f22b in trx_undo_prev_version_build (index_rec=0x7fe6084f007d "", index_mtr=0x7fe618da8f70, rec=0x7fe6084f007d "", index=0x7fe61604ea78, offsets=0x7fe618da8c50, heap=0x7fe5ffa37f00, old_vers=0x7fe618da8a40) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0rec.cc:1555
 #2  0x0000000000bee2ea in row_vers_build_for_consistent_read (rec=0x7fe6084f007d "", mtr=0x7fe618da8f70, index=0x7fe61604ea78, offsets=0x7fe618da8b70, view=0x7fe5ed4140e0, offset_heap=0x7fe618da8b68, in_heap=0x7fe5ed4a0140, old_vers=0x7fe618da8b78) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0vers.cc:587
