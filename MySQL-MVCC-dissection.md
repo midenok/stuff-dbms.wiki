@@ -60,3 +60,4 @@ Executes N times per `#{i}`, once per each record (N is size of UPDATE):
 
 ### Links
 * [Clustered and Secondary Indexes](https://dev.mysql.com/doc/refman/5.7/en/innodb-index-types.html)
+* [InnoDB Multi-Versioning](https://dev.mysql.com/doc/refman/5.7/en/innodb-multi-versioning.html)
