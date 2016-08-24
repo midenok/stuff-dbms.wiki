@@ -32,7 +32,7 @@ Executes once per `#{i}`:
 
 #### UPDATE t SET b=#{i}
 
-Executes N times per `#{i}` (1 time per each record):
+Executes N times per `#{i}`, once per each record (N is size of UPDATE):
 ```
 #0  trx_undo_page_report_modify (undo_page=0x7f2df1814000 "", trx=0x7f2dde0f2d78, index=0x7f2dde0c5f78, rec=0x7f2df09f007d "", offsets=0x7f2e07dd0b30, update=0x7f2dde134bd8, cmpl_info=1, mtr=0x7f2e07dd02e0) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0rec.cc:597
 #1  0x0000000000c1eac3 in trx_undo_report_row_operation (flags=2, op_type=2, thr=0x7f2dde134d80, index=0x7f2dde0c5f78, clust_entry=0x0, update=0x7f2dde134bd8, cmpl_info=1, rec=0x7f2df09f007d "", offsets=0x7f2e07dd0b30, roll_ptr=0x7f2e07dd08a8) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0rec.cc:1315
