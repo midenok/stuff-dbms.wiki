@@ -58,6 +58,159 @@ Executes N times per `#{i}`, once per each record (N is size of UPDATE):
 #20 0x00007f2e05cfcb5d in clone () at ../sysdeps/unix/sysv/linux/x86_64/clone.S:109
 ```
 
+#### select * from t;
+##### These repeat sequentially in loop:
+```
+#0  trx_undo_rec_get_pars (undo_rec=0x7fe5ffa37f78 "\005M\034\036\024", type=0x7fe618da8960, cmpl_info=0x7fe618da8998, updated_extern=0x7fe618da8956, undo_no=0x7fe618da8968, table_id=0x7fe618da8970) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0rec.cc:298
+#1  0x0000000000c1f1ee in trx_undo_prev_version_build (index_rec=0x7fe6084f007d "", index_mtr=0x7fe618da8f70, rec=0x7fe6084f007d "", index=0x7fe61604ea78, offsets=0x7fe618da8c50, heap=0x7fe5ffa37f00, old_vers=0x7fe618da8a40) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0rec.cc:1545
+#2  0x0000000000bee2ea in row_vers_build_for_consistent_read (rec=0x7fe6084f007d "", mtr=0x7fe618da8f70, index=0x7fe61604ea78, offsets=0x7fe618da8b70, view=0x7fe5ed4140e0, offset_heap=0x7fe618da8b68, in_heap=0x7fe5ed4a0140, old_vers=0x7fe618da8b78) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0vers.cc:587
+#3  0x0000000000bd443f in row_sel_build_prev_vers_for_mysql (read_view=0x7fe5ed4140e0, clust_index=0x7fe61604ea78, prebuilt=0x7fe5eecdd078, rec=0x7fe6084f007d "", offsets=0x7fe618da8b70, offset_heap=0x7fe618da8b68, old_vers=0x7fe618da8b78, mtr=0x7fe618da8f70) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0sel.cc:3004
+#4  0x0000000000bd7825 in row_search_for_mysql (buf=0x7fe61602b588 "\377", mode=1, prebuilt=0x7fe5eecdd078, match_mode=0, direction=0) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0sel.cc:4635
+#5  0x0000000000a93da9 in ha_innobase::index_read (this=0x7fe5eec57088, buf=0x7fe61602b588 "\377", key_ptr=0x0, key_len=0, find_flag=HA_READ_AFTER_KEY) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/handler/ha_innodb.cc:9836
+#6  0x0000000000a94e77 in ha_innobase::index_first (this=0x7fe5eec57088, buf=0x7fe61602b588 "\377") at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/handler/ha_innodb.cc:10261
+#7  0x0000000000a95093 in ha_innobase::rnd_next (this=0x7fe5eec57088, buf=0x7fe61602b588 "\377") at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/handler/ha_innodb.cc:10356
+#8  0x00000000008ca327 in handler::ha_rnd_next (this=0x7fe5eec57088, buf=0x7fe61602b588 "\377") at /home/midenok/src/mariadb/mariadb_10.2/sql/handler.cc:2577
+#9  0x0000000000a0f377 in rr_sequential (info=0x7fe5ed423bc8) at /home/midenok/src/mariadb/mariadb_10.2/sql/records.cc:470
+#10 0x00000000006edb40 in join_init_read_record (tab=0x7fe5ed423b08) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_select.cc:19215
+#11 0x00000000006eb8a9 in sub_select (join=0x7fe5ed422938, join_tab=0x7fe5ed423b08, end_of_records=false) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_select.cc:18300
+#12 0x00000000006eb0c5 in do_select (join=0x7fe5ed422938, fields=0x7fe5ffaca2a0, table=0x0, procedure=0x0) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_select.cc:17958
+#13 0x00000000006c5217 in JOIN::exec_inner (this=0x7fe5ed422938) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_select.cc:3228
+#14 0x00000000006c24a5 in JOIN::exec (this=0x7fe5ed422938) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_select.cc:2518
+#15 0x00000000006c5b29 in mysql_select (thd=Reading in symbols for /home/midenok/src/mariadb/mariadb_10.2/sql/sql_class.cc...done.
+0x7fe5ffac6070, rref_pointer_array=0x7fe5ffaca400, tables=0x7fe5ed422250, wild_num=1, fields=..., conds=Reading in symbols for /home/midenok/src/mariadb/mariadb_10.2/sql/item.cc...done.
+0x0, og_num=0, order=0x0, group=0x0, having=0x0, proc_param=0x0, select_options=2147748608, result=0x7fe5ed422918, unit=Reading in symbols for /home/midenok/src/mariadb/mariadb_10.2/sql/sql_lex.cc...done.
+0x7fe5ffac9a88, select_lex=0x7fe5ffaca188) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_select.cc:3451
+#16 0x00000000006bb2a4 in handle_select (thd=0x7fe5ffac6070, lex=0x7fe5ffac99c0, result=0x7fe5ed422918, setup_tables_done_option=0) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_select.cc:384
+#17 0x000000000068988d in execute_sqlcom_select (thd=0x7fe5ffac6070, all_tables=0x7fe5ed422250) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:5894
+#18 0x000000000067f4db in mysql_execute_command (thd=0x7fe5ffac6070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:2960
+#19 0x000000000068d168 in mysql_parse (thd=0x7fe5ffac6070, rawbuf=0x7fe5ed422088 "select * from t", length=15, parser_state=0x7fe618daafa0) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:7314
+#20 0x000000000067b634 in dispatch_command (command=COM_QUERY, thd=0x7fe5ffac6070, packet=0x7fe5ffacc071 "", packet_length=15) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:1486
+#21 0x000000000067a341 in do_command (thd=0x7fe5ffac6070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:1107
+#22 0x00000000007b8c4c in do_handle_one_connection (thd_arg=0x7fe5ffac6070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_connect.cc:1350
+#23 0x00000000007b898c in handle_one_connection (arg=0x7fe5ffac6070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_connect.cc:1262
+#24 0x00007fe6176586fa in start_thread (arg=0x7fe618dac700) at pthread_create.c:333
+#25 0x00007fe616d05b5d in clone () at ../sysdeps/unix/sysv/linux/x86_64/clone.S:109
+```
+
+```
+#0  trx_undo_update_rec_get_sys_cols (ptr=0x7fe5ffa37f7d "", trx_id=0x7fe618da8978, roll_ptr=0x7fe618da8980, info_bits=0x7fe618da8990) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0rec.cc:867
+#1  0x0000000000c1f22b in trx_undo_prev_version_build (index_rec=0x7fe6084f007d "", index_mtr=0x7fe618da8f70, rec=0x7fe6084f007d "", index=0x7fe61604ea78, offsets=0x7fe618da8c50, heap=0x7fe5ffa37f00, old_vers=0x7fe618da8a40) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0rec.cc:1555
+#2  0x0000000000bee2ea in row_vers_build_for_consistent_read (rec=0x7fe6084f007d "", mtr=0x7fe618da8f70, index=0x7fe61604ea78, offsets=0x7fe618da8b70, view=0x7fe5ed4140e0, offset_heap=0x7fe618da8b68, in_heap=0x7fe5ed4a0140, old_vers=0x7fe618da8b78) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0vers.cc:587
+#3  0x0000000000bd443f in row_sel_build_prev_vers_for_mysql (read_view=0x7fe5ed4140e0, clust_index=0x7fe61604ea78, prebuilt=0x7fe5eecdd078, rec=0x7fe6084f007d "", offsets=0x7fe618da8b70, offset_heap=0x7fe618da8b68, old_vers=0x7fe618da8b78, mtr=0x7fe618da8f70) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0sel.cc:3004
+#4  0x0000000000bd7825 in row_search_for_mysql (buf=0x7fe61602b588 "\377", mode=1, prebuilt=0x7fe5eecdd078, match_mode=0, direction=0) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0sel.cc:4635
+#5  0x0000000000a93da9 in ha_innobase::index_read (this=0x7fe5eec57088, buf=0x7fe61602b588 "\377", key_ptr=0x0, key_len=0, find_flag=HA_READ_AFTER_KEY) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/handler/ha_innodb.cc:9836
+#6  0x0000000000a94e77 in ha_innobase::index_first (this=0x7fe5eec57088, buf=0x7fe61602b588 "\377") at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/handler/ha_innodb.cc:10261
+#7  0x0000000000a95093 in ha_innobase::rnd_next (this=0x7fe5eec57088, buf=0x7fe61602b588 "\377") at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/handler/ha_innodb.cc:10356
+#8  0x00000000008ca327 in handler::ha_rnd_next (this=0x7fe5eec57088, buf=0x7fe61602b588 "\377") at /home/midenok/src/mariadb/mariadb_10.2/sql/handler.cc:2577
+#9  0x0000000000a0f377 in rr_sequential (info=0x7fe5ed423bc8) at /home/midenok/src/mariadb/mariadb_10.2/sql/records.cc:470
+#10 0x00000000006edb40 in join_init_read_record (tab=0x7fe5ed423b08) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_select.cc:19215
+#11 0x00000000006eb8a9 in sub_select (join=0x7fe5ed422938, join_tab=0x7fe5ed423b08, end_of_records=false) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_select.cc:18300
+#12 0x00000000006eb0c5 in do_select (join=0x7fe5ed422938, fields=0x7fe5ffaca2a0, table=0x0, procedure=0x0) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_select.cc:17958
+#13 0x00000000006c5217 in JOIN::exec_inner (this=0x7fe5ed422938) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_select.cc:3228
+#14 0x00000000006c24a5 in JOIN::exec (this=0x7fe5ed422938) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_select.cc:2518
+#15 0x00000000006c5b29 in mysql_select (thd=0x7fe5ffac6070, rref_pointer_array=0x7fe5ffaca400, tables=0x7fe5ed422250, wild_num=1, fields=..., conds=0x0, og_num=0, order=0x0, group=0x0, having=0x0, proc_param=0x0, select_options=2147748608, result=0x7fe5ed422918, unit=0x7fe5ffac9a88, select_lex=0x7fe5ffaca188) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_select.cc:3451
+#16 0x00000000006bb2a4 in handle_select (thd=0x7fe5ffac6070, lex=0x7fe5ffac99c0, result=0x7fe5ed422918, setup_tables_done_option=0) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_select.cc:384
+#17 0x000000000068988d in execute_sqlcom_select (thd=0x7fe5ffac6070, all_tables=0x7fe5ed422250) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:5894
+#18 0x000000000067f4db in mysql_execute_command (thd=0x7fe5ffac6070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:2960
+#19 0x000000000068d168 in mysql_parse (thd=0x7fe5ffac6070, rawbuf=0x7fe5ed422088 "select * from t", length=15, parser_state=0x7fe618daafa0) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:7314
+#20 0x000000000067b634 in dispatch_command (command=COM_QUERY, thd=0x7fe5ffac6070, packet=0x7fe5ffacc071 "", packet_length=15) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:1486
+#21 0x000000000067a341 in do_command (thd=0x7fe5ffac6070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:1107
+#22 0x00000000007b8c4c in do_handle_one_connection (thd_arg=0x7fe5ffac6070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_connect.cc:1350
+#23 0x00000000007b898c in handle_one_connection (arg=0x7fe5ffac6070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_connect.cc:1262
+#24 0x00007fe6176586fa in start_thread (arg=0x7fe618dac700) at pthread_create.c:333
+#25 0x00007fe616d05b5d in clone () at ../sysdeps/unix/sysv/linux/x86_64/clone.S:109
+```
+
+```
+#0  trx_undo_rec_get_col_val (ptr=0x7fe5ffa37f8a "\004", field=0x7fe618da88d0, len=0x7fe618da88d8, orig_len=0x7fe618da88e0) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0rec.cc:331
+#1  0x0000000000c1cbba in trx_undo_rec_skip_row_ref (ptr=0x7fe5ffa37f8a "\004", index=0x7fe61604ea78) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0rec.cc:443
+#2  0x0000000000c1f245 in trx_undo_prev_version_build (index_rec=0x7fe6084f007d "", index_mtr=0x7fe618da8f70, rec=0x7fe6084f007d "", index=0x7fe61604ea78, offsets=0x7fe618da8c50, heap=0x7fe5ffa37f00, old_vers=0x7fe618da8a40) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0rec.cc:1579
+#3  0x0000000000bee2ea in row_vers_build_for_consistent_read (rec=0x7fe6084f007d "", mtr=0x7fe618da8f70, index=0x7fe61604ea78, offsets=0x7fe618da8b70, view=0x7fe5ed4140e0, offset_heap=0x7fe618da8b68, in_heap=0x7fe5ed4a0140, old_vers=0x7fe618da8b78) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0vers.cc:587
+#4  0x0000000000bd443f in row_sel_build_prev_vers_for_mysql (read_view=0x7fe5ed4140e0, clust_index=0x7fe61604ea78, prebuilt=0x7fe5eecdd078, rec=0x7fe6084f007d "", offsets=0x7fe618da8b70, offset_heap=0x7fe618da8b68, old_vers=0x7fe618da8b78, mtr=0x7fe618da8f70) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0sel.cc:3004
+#5  0x0000000000bd7825 in row_search_for_mysql (buf=0x7fe61602b588 "\377", mode=1, prebuilt=0x7fe5eecdd078, match_mode=0, direction=0) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0sel.cc:4635
+#6  0x0000000000a93da9 in ha_innobase::index_read (this=0x7fe5eec57088, buf=0x7fe61602b588 "\377", key_ptr=0x0, key_len=0, find_flag=HA_READ_AFTER_KEY) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/handler/ha_innodb.cc:9836
+#7  0x0000000000a94e77 in ha_innobase::index_first (this=0x7fe5eec57088, buf=0x7fe61602b588 "\377") at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/handler/ha_innodb.cc:10261
+#8  0x0000000000a95093 in ha_innobase::rnd_next (this=0x7fe5eec57088, buf=0x7fe61602b588 "\377") at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/handler/ha_innodb.cc:10356
+#9  0x00000000008ca327 in handler::ha_rnd_next (this=0x7fe5eec57088, buf=0x7fe61602b588 "\377") at /home/midenok/src/mariadb/mariadb_10.2/sql/handler.cc:2577
+#10 0x0000000000a0f377 in rr_sequential (info=0x7fe5ed423bc8) at /home/midenok/src/mariadb/mariadb_10.2/sql/records.cc:470
+#11 0x00000000006edb40 in join_init_read_record (tab=0x7fe5ed423b08) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_select.cc:19215
+#12 0x00000000006eb8a9 in sub_select (join=0x7fe5ed422938, join_tab=0x7fe5ed423b08, end_of_records=false) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_select.cc:18300
+#13 0x00000000006eb0c5 in do_select (join=0x7fe5ed422938, fields=0x7fe5ffaca2a0, table=0x0, procedure=0x0) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_select.cc:17958
+#14 0x00000000006c5217 in JOIN::exec_inner (this=0x7fe5ed422938) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_select.cc:3228
+#15 0x00000000006c24a5 in JOIN::exec (this=0x7fe5ed422938) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_select.cc:2518
+#16 0x00000000006c5b29 in mysql_select (thd=0x7fe5ffac6070, rref_pointer_array=0x7fe5ffaca400, tables=0x7fe5ed422250, wild_num=1, fields=..., conds=0x0, og_num=0, order=0x0, group=0x0, having=0x0, proc_param=0x0, select_options=2147748608, result=0x7fe5ed422918, unit=0x7fe5ffac9a88, select_lex=0x7fe5ffaca188) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_select.cc:3451
+#17 0x00000000006bb2a4 in handle_select (thd=0x7fe5ffac6070, lex=0x7fe5ffac99c0, result=0x7fe5ed422918, setup_tables_done_option=0) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_select.cc:384
+#18 0x000000000068988d in execute_sqlcom_select (thd=0x7fe5ffac6070, all_tables=0x7fe5ed422250) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:5894
+#19 0x000000000067f4db in mysql_execute_command (thd=0x7fe5ffac6070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:2960
+#20 0x000000000068d168 in mysql_parse (thd=0x7fe5ffac6070, rawbuf=0x7fe5ed422088 "select * from t", length=15, parser_state=0x7fe618daafa0) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:7314
+#21 0x000000000067b634 in dispatch_command (command=COM_QUERY, thd=0x7fe5ffac6070, packet=0x7fe5ffacc071 "", packet_length=15) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:1486
+#22 0x000000000067a341 in do_command (thd=0x7fe5ffac6070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:1107
+#23 0x00000000007b8c4c in do_handle_one_connection (thd_arg=0x7fe5ffac6070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_connect.cc:1350
+#24 0x00000000007b898c in handle_one_connection (arg=0x7fe5ffac6070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_connect.cc:1262
+#25 0x00007fe6176586fa in start_thread (arg=0x7fe618dac700) at pthread_create.c:333
+#26 0x00007fe616d05b5d in clone () at ../sysdeps/unix/sysv/linux/x86_64/clone.S:109
+```
+
+```
+#0  trx_undo_update_rec_get_field_no (ptr=0x7fe5ffa37f90 "\003\004", field_no=0x7fe618da88a8) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0rec.cc:907
+#1  0x0000000000c1de6b in trx_undo_update_rec_get_update (ptr=0x7fe5ffa37f90 "\003\004", index=0x7fe61604ea78, type=12, trx_id=8454, roll_ptr=1407375958607053, info_bits=0, trx=0x0, heap=0x7fe5ffa37f00, upd=0x7fe618da8988) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0rec.cc:992
+#2  0x0000000000c1f27d in trx_undo_prev_version_build (index_rec=0x7fe6084f007d "", index_mtr=0x7fe618da8f70, rec=0x7fe6084f007d "", index=0x7fe61604ea78, offsets=0x7fe618da8c50, heap=0x7fe5ffa37f00, old_vers=0x7fe618da8a40) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0rec.cc:1583
+#3  0x0000000000bee2ea in row_vers_build_for_consistent_read (rec=0x7fe6084f007d "", mtr=0x7fe618da8f70, index=0x7fe61604ea78, offsets=0x7fe618da8b70, view=0x7fe5ed4140e0, offset_heap=0x7fe618da8b68, in_heap=0x7fe5ed4a0140, old_vers=0x7fe618da8b78) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0vers.cc:587
+#4  0x0000000000bd443f in row_sel_build_prev_vers_for_mysql (read_view=0x7fe5ed4140e0, clust_index=0x7fe61604ea78, prebuilt=0x7fe5eecdd078, rec=0x7fe6084f007d "", offsets=0x7fe618da8b70, offset_heap=0x7fe618da8b68, old_vers=0x7fe618da8b78, mtr=0x7fe618da8f70) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0sel.cc:3004
+#5  0x0000000000bd7825 in row_search_for_mysql (buf=0x7fe61602b588 "\377", mode=1, prebuilt=0x7fe5eecdd078, match_mode=0, direction=0) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0sel.cc:4635
+#6  0x0000000000a93da9 in ha_innobase::index_read (this=0x7fe5eec57088, buf=0x7fe61602b588 "\377", key_ptr=0x0, key_len=0, find_flag=HA_READ_AFTER_KEY) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/handler/ha_innodb.cc:9836
+#7  0x0000000000a94e77 in ha_innobase::index_first (this=0x7fe5eec57088, buf=0x7fe61602b588 "\377") at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/handler/ha_innodb.cc:10261
+#8  0x0000000000a95093 in ha_innobase::rnd_next (this=0x7fe5eec57088, buf=0x7fe61602b588 "\377") at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/handler/ha_innodb.cc:10356
+#9  0x00000000008ca327 in handler::ha_rnd_next (this=0x7fe5eec57088, buf=0x7fe61602b588 "\377") at /home/midenok/src/mariadb/mariadb_10.2/sql/handler.cc:2577
+#10 0x0000000000a0f377 in rr_sequential (info=0x7fe5ed423bc8) at /home/midenok/src/mariadb/mariadb_10.2/sql/records.cc:470
+#11 0x00000000006edb40 in join_init_read_record (tab=0x7fe5ed423b08) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_select.cc:19215
+#12 0x00000000006eb8a9 in sub_select (join=0x7fe5ed422938, join_tab=0x7fe5ed423b08, end_of_records=false) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_select.cc:18300
+#13 0x00000000006eb0c5 in do_select (join=0x7fe5ed422938, fields=0x7fe5ffaca2a0, table=0x0, procedure=0x0) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_select.cc:17958
+#14 0x00000000006c5217 in JOIN::exec_inner (this=0x7fe5ed422938) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_select.cc:3228
+#15 0x00000000006c24a5 in JOIN::exec (this=0x7fe5ed422938) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_select.cc:2518
+#16 0x00000000006c5b29 in mysql_select (thd=0x7fe5ffac6070, rref_pointer_array=0x7fe5ffaca400, tables=0x7fe5ed422250, wild_num=1, fields=..., conds=0x0, og_num=0, order=0x0, group=0x0, having=0x0, proc_param=0x0, select_options=2147748608, result=0x7fe5ed422918, unit=0x7fe5ffac9a88, select_lex=0x7fe5ffaca188) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_select.cc:3451
+#17 0x00000000006bb2a4 in handle_select (thd=0x7fe5ffac6070, lex=0x7fe5ffac99c0, result=0x7fe5ed422918, setup_tables_done_option=0) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_select.cc:384
+#18 0x000000000068988d in execute_sqlcom_select (thd=0x7fe5ffac6070, all_tables=0x7fe5ed422250) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:5894
+#19 0x000000000067f4db in mysql_execute_command (thd=0x7fe5ffac6070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:2960
+#20 0x000000000068d168 in mysql_parse (thd=0x7fe5ffac6070, rawbuf=0x7fe5ed422088 "select * from t", length=15, parser_state=0x7fe618daafa0) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:7314
+#21 0x000000000067b634 in dispatch_command (command=COM_QUERY, thd=0x7fe5ffac6070, packet=0x7fe5ffacc071 "", packet_length=15) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:1486
+#22 0x000000000067a341 in do_command (thd=0x7fe5ffac6070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:1107
+#23 0x00000000007b8c4c in do_handle_one_connection (thd_arg=0x7fe5ffac6070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_connect.cc:1350
+#24 0x00000000007b898c in handle_one_connection (arg=0x7fe5ffac6070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_connect.cc:1262
+#25 0x00007fe6176586fa in start_thread (arg=0x7fe618dac700) at pthread_create.c:333
+#26 0x00007fe616d05b5d in clone () at ../sysdeps/unix/sysv/linux/x86_64/clone.S:109
+```
+
+```
+#0  trx_undo_rec_get_col_val (ptr=0x7fe5ffa37f91 "\004", field=0x7fe618da8898, len=0x7fe618da88a0, orig_len=0x7fe618da88b0) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0rec.cc:331
+#1  0x0000000000c1dfbc in trx_undo_update_rec_get_update (ptr=0x7fe5ffa37f91 "\004", index=0x7fe61604ea78, type=12, trx_id=8454, roll_ptr=1407375958607053, info_bits=0, trx=0x0, heap=0x7fe5ffa37f00, upd=0x7fe618da8988) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0rec.cc:1019
+#2  0x0000000000c1f27d in trx_undo_prev_version_build (index_rec=0x7fe6084f007d "", index_mtr=0x7fe618da8f70, rec=0x7fe6084f007d "", index=0x7fe61604ea78, offsets=0x7fe618da8c50, heap=0x7fe5ffa37f00, old_vers=0x7fe618da8a40) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0rec.cc:1583
+#3  0x0000000000bee2ea in row_vers_build_for_consistent_read (rec=0x7fe6084f007d "", mtr=0x7fe618da8f70, index=0x7fe61604ea78, offsets=0x7fe618da8b70, view=0x7fe5ed4140e0, offset_heap=0x7fe618da8b68, in_heap=0x7fe5ed4a0140, old_vers=0x7fe618da8b78) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0vers.cc:587
+#4  0x0000000000bd443f in row_sel_build_prev_vers_for_mysql (read_view=0x7fe5ed4140e0, clust_index=0x7fe61604ea78, prebuilt=0x7fe5eecdd078, rec=0x7fe6084f007d "", offsets=0x7fe618da8b70, offset_heap=0x7fe618da8b68, old_vers=0x7fe618da8b78, mtr=0x7fe618da8f70) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0sel.cc:3004
+#5  0x0000000000bd7825 in row_search_for_mysql (buf=0x7fe61602b588 "\377", mode=1, prebuilt=0x7fe5eecdd078, match_mode=0, direction=0) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0sel.cc:4635
+#6  0x0000000000a93da9 in ha_innobase::index_read (this=0x7fe5eec57088, buf=0x7fe61602b588 "\377", key_ptr=0x0, key_len=0, find_flag=HA_READ_AFTER_KEY) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/handler/ha_innodb.cc:9836
+#7  0x0000000000a94e77 in ha_innobase::index_first (this=0x7fe5eec57088, buf=0x7fe61602b588 "\377") at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/handler/ha_innodb.cc:10261
+#8  0x0000000000a95093 in ha_innobase::rnd_next (this=0x7fe5eec57088, buf=0x7fe61602b588 "\377") at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/handler/ha_innodb.cc:10356
+#9  0x00000000008ca327 in handler::ha_rnd_next (this=0x7fe5eec57088, buf=0x7fe61602b588 "\377") at /home/midenok/src/mariadb/mariadb_10.2/sql/handler.cc:2577
+#10 0x0000000000a0f377 in rr_sequential (info=0x7fe5ed423bc8) at /home/midenok/src/mariadb/mariadb_10.2/sql/records.cc:470
+#11 0x00000000006edb40 in join_init_read_record (tab=0x7fe5ed423b08) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_select.cc:19215
+#12 0x00000000006eb8a9 in sub_select (join=0x7fe5ed422938, join_tab=0x7fe5ed423b08, end_of_records=false) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_select.cc:18300
+#13 0x00000000006eb0c5 in do_select (join=0x7fe5ed422938, fields=0x7fe5ffaca2a0, table=0x0, procedure=0x0) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_select.cc:17958
+#14 0x00000000006c5217 in JOIN::exec_inner (this=0x7fe5ed422938) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_select.cc:3228
+#15 0x00000000006c24a5 in JOIN::exec (this=0x7fe5ed422938) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_select.cc:2518
+#16 0x00000000006c5b29 in mysql_select (thd=0x7fe5ffac6070, rref_pointer_array=0x7fe5ffaca400, tables=0x7fe5ed422250, wild_num=1, fields=..., conds=0x0, og_num=0, order=0x0, group=0x0, having=0x0, proc_param=0x0, select_options=2147748608, result=0x7fe5ed422918, unit=0x7fe5ffac9a88, select_lex=0x7fe5ffaca188) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_select.cc:3451
+#17 0x00000000006bb2a4 in handle_select (thd=0x7fe5ffac6070, lex=0x7fe5ffac99c0, result=0x7fe5ed422918, setup_tables_done_option=0) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_select.cc:384
+#18 0x000000000068988d in execute_sqlcom_select (thd=0x7fe5ffac6070, all_tables=0x7fe5ed422250) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:5894
+#19 0x000000000067f4db in mysql_execute_command (thd=0x7fe5ffac6070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:2960
+#20 0x000000000068d168 in mysql_parse (thd=0x7fe5ffac6070, rawbuf=0x7fe5ed422088 "select * from t", length=15, parser_state=0x7fe618daafa0) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:7314
+#21 0x000000000067b634 in dispatch_command (command=COM_QUERY, thd=0x7fe5ffac6070, packet=0x7fe5ffacc071 "", packet_length=15) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:1486
+#22 0x000000000067a341 in do_command (thd=0x7fe5ffac6070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:1107
+#23 0x00000000007b8c4c in do_handle_one_connection (thd_arg=0x7fe5ffac6070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_connect.cc:1350
+#24 0x00000000007b898c in handle_one_connection (arg=0x7fe5ffac6070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_connect.cc:1262
+#25 0x00007fe6176586fa in start_thread (arg=0x7fe618dac700) at pthread_create.c:333
+#26 0x00007fe616d05b5d in clone () at ../sysdeps/unix/sysv/linux/x86_64/clone.S:109
+```
+
 ### Links
 * [Clustered and Secondary Indexes](https://dev.mysql.com/doc/refman/5.7/en/innodb-index-types.html)
 * [InnoDB Multi-Versioning](https://dev.mysql.com/doc/refman/5.7/en/innodb-multi-versioning.html)
