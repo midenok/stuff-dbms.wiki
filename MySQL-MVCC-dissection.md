@@ -1,6 +1,30 @@
 ##### Problem description: [A little fun with InnoDB multi-versioning](https://blog.jcole.us/2014/04/16/a-little-fun-with-innodb-multi-versioning/)
 
-### Stack analysis
+## Stack analysis
+### Script
+```
+#!/usr/bin/env ruby
+require "mysql"
+
+m = Mysql.new("127.0.0.1", "root", "", "test", 33060)
+# m.query("DROP TABLE IF EXISTS t")
+# m.query("CREATE TABLE t (a INT UNSIGNED NOT NULL, b INT UNSIGNED NOT NULL, PRIMARY KEY (a)) ENGINE=InnoDB")
+
+m.query("START TRANSACTION")
+
+x = 3
+(1..x).each do |i|
+    m.query("INSERT INTO t (a, b) VALUES (#{i}, 0)")
+    puts "Inserted #{i} rows..." if i % 10000 == 0
+end
+
+(1..10).each do |i|
+    m.query("UPDATE t SET b=#{i}")
+    puts "Updated #{i} times..."
+end
+
+sleep 1000000
+```
 #### INSERT INTO t (a, b) VALUES (#{i}, 0)
 
 Executes once per `#{i}`:
