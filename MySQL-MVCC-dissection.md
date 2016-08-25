@@ -330,6 +330,18 @@ the undo log record exists.
 @return	own: copy of the record */
 
 Undo record comes from rollback pointer of record.
+
+#### row_search_for_mysql
+> Searches for rows in the database. This is used in the interface to
+MySQL. This function opens a cursor, and also implements fetch next
+and fetch prev. NOTE that if we do a search with a full key value
+from a unique index (ROW_SEL_EXACT), then we will not store the cursor
+position and fetch next or fetch prev must not be tried to the cursor!
+@return DB_SUCCESS, DB_RECORD_NOT_FOUND, DB_END_OF_INDEX, DB_DEADLOCK,
+DB_LOCK_TABLE_FULL, DB_CORRUPTION, DB_SEARCH_ABORTED_BY_USER or
+DB_TOO_BIG_RECORD */
+
+Does actual job for SELECT.
  
 ### Objects
 #### trx_sys (global object)
