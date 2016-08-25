@@ -54,7 +54,15 @@ Executes once per `#{i}`:
 #21 0x00007f2e0664f6fa in start_thread (arg=0x7f2e07dd4700) at pthread_create.c:333
 #22 0x00007f2e05cfcb5d in clone () at ../sysdeps/unix/sysv/linux/x86_64/clone.S:109
 ```
-</details>
+
+Inside `btr_cur_ins_lock_and_undo` sets rollback pointer:
+```
+	if (!(flags & BTR_KEEP_SYS_FLAG)) {
+
+		row_upd_index_entry_sys_field(entry, index,
+					      DATA_ROLL_PTR, roll_ptr);
+	}
+```
 
 #### UPDATE t SET b=#{i}
 
