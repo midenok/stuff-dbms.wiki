@@ -347,7 +347,15 @@ Undo record comes from rollback pointer of record.
 
 ## Thoughts
 ### On creation of Consistent Read View
-As decribed in [Performance Problem in MySQL 5.5](https://blogs.oracle.com/mysqlinnodb/entry/repeatable_read_isolation_level_in) creation of Consistent Read View requires remembering the active transaction list (though only RW transactions counted since 5.6), so it would be possible to step back past the any of these transactions. This approach is not very effective. Better approach would be to assign a stamp which will be equal to a total number of complete transactions (to undo record, along with trx_id). This stamp is not known until the transaction completes, so at first glance this seems to not be possible.
+As described in [Performance Problem in MySQL 5.5](https://blogs.oracle.com/mysqlinnodb/entry/repeatable_read_isolation_level_in) creation of Consistent Read View requires remembering the active transaction list (though only RW transactions counted since 5.6), so it would be possible to step back past the any of these transactions. This approach is not very effective. Better approach would be to assign a stamp which will be equal to a total number of complete transactions (to undo record, along with trx_id). This stamp is not known until the transaction completes, so at first glance this seems to not be possible.
+
+### On creation of redundant undo versions
+There is no need to accumulate undo history in scope of single transaction, because nothing needs to see inside the middle of current transaction:
+1. Consistent Read View should see latest modifications inside the current transaction as well as it should see the view's starting point outside of current transaction;
+2. This applies to dirty reads (READ UNCOMMITTED) as well with the only difference that they should see last modifications of all transactions, i.e. the clustered tree as is.
+3. 
+
+When repeated update occurs on same record within the scope of single transaction, it should merge the update with previous corresponding undo record, not to add a new one. Thus, we will get one undo record per row per transaction.
 
 ## Links
 * [Clustered and Secondary Indexes](https://dev.mysql.com/doc/refman/5.7/en/innodb-index-types.html)
