@@ -314,6 +314,14 @@ What if all rollback segments are full (rseg->space == 0)? Do we get endless loo
 
 * clears `trx->rseg`
 
+
+#### trx_undo_get_undo_rec_low
+> Copies an undo record to heap. This function can be called if we know that
+the undo log record exists.
+@return	own: copy of the record */
+
+Undo record comes from rollback pointer of record.
+ 
 ### Objects
 #### trx_sys (global object)
 > The transaction system
