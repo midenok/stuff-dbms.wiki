@@ -348,3 +348,4 @@ Undo record comes from rollback pointer of record.
 * [Clustered and Secondary Indexes](https://dev.mysql.com/doc/refman/5.7/en/innodb-index-types.html)
 * [InnoDB Multi-Versioning](https://dev.mysql.com/doc/refman/5.7/en/innodb-multi-versioning.html)
 * [Physical Structure of an InnoDB Index](http://dev.mysql.com/doc/refman/5.7/en/innodb-physical-structure.html)
+* [InnoDB Purge Scheduling](https://dev.mysql.com/doc/refman/5.6/en/innodb-improved-purge-scheduling.html)
