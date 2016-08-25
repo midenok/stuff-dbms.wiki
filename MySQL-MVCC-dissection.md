@@ -262,26 +262,42 @@ undo_no: 5 (30-th)
 
 ### Functions
 #### trx_undo_report_row_operation
-```
-/***********************************************************************//**
-Writes information to an undo log about an insert, update, or a delete marking
-of a clustered index record. This information is used in a rollback of the
-transaction and in consistent reads that must look to the history of this
-transaction.
-@return	DB_SUCCESS or error code */
-```
+> Writes information to an undo log about an insert, update, or a delete marking
+> of a clustered index record. This information is used in a rollback of the
+> transaction and in consistent reads that must look to the history of this
+> transaction.
+> @return	DB_SUCCESS or error code */
+
 * Increases `trx->undo_no`
 
 #### trx_undo_assign_undo
-```
-/**********************************************************************//**
-Assigns an undo log for a transaction. A new undo log is created or a cached
-undo log reused.
-@return DB_SUCCESS if undo log assign successful, possible error codes
-are: DB_TOO_MANY_CONCURRENT_TRXS DB_OUT_OF_FILE_SPACE DB_READ_ONLY
-DB_OUT_OF_MEMORY */
-```
+> Assigns an undo log for a transaction. A new undo log is created or a cached
+> undo log reused.
+> @return DB_SUCCESS if undo log assign successful, possible error codes
+> are: DB_TOO_MANY_CONCURRENT_TRXS DB_OUT_OF_FILE_SPACE DB_READ_ONLY
+> DB_OUT_OF_MEMORY */
+
 * Called from `trx_undo_report_row_operation`
+
+#### trx_assign_rseg
+> Assign a read-only transaction a rollback-segment, if it is attempting
+> to write to a TEMPORARY table. */
+
+* assigns `trx->rseg` via trx_assign_rseg_low (in round-robin fashion)
+
+#### trx_assign_rseg_low
+> Assigns a rollback segment to a transaction in a round-robin fashion.
+> @return	assigned rollback segment instance */
+
+#### trx_start_low
+> Starts a transaction. */
+
+* assigns `trx->rseg` for non-readonly transactions (via trx_assign_rseg_low)
+
+#### trx_commit_in_memory
+> Commits a transaction in memory. */
+
+* clears `trx->rseg`
 
 ### Links
 * [Clustered and Secondary Indexes](https://dev.mysql.com/doc/refman/5.7/en/innodb-index-types.html)
