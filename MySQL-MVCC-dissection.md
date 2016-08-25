@@ -268,6 +268,7 @@ undo_no: 5 (30-th)
 #26 0x00007fe616d05b5d in clone () at ../sysdeps/unix/sysv/linux/x86_64/clone.S:109
 ```
 
+## Code notes
 ### Functions
 #### trx_undo_report_row_operation
 > Writes information to an undo log about an insert, update, or a delete marking
@@ -344,13 +345,17 @@ Undo record comes from rollback pointer of record.
 					during multi-threaded operation */
 ```
 
-### Links
+## Thoughts
+### On creation of Consistent Read View
+As decribed in [Performance Problem in MySQL 5.5](https://blogs.oracle.com/mysqlinnodb/entry/repeatable_read_isolation_level_in) creation of Consistent Read View requires remembering the active transaction list (though only RW transactions counted since 5.6), so it would be possible to step back past the any of these transactions. This approach is not very effective. Better approach is to assign a stamp which will be equal to a total number of complete transactions (to undo record, along with trx_id). This stamp is not known until the transaction completes, so at first glance this seems to not be possible.
+
+## Links
 * [Clustered and Secondary Indexes](https://dev.mysql.com/doc/refman/5.7/en/innodb-index-types.html)
 * [InnoDB Multi-Versioning](https://dev.mysql.com/doc/refman/5.7/en/innodb-multi-versioning.html)
 * [Physical Structure of an InnoDB Index](http://dev.mysql.com/doc/refman/5.7/en/innodb-physical-structure.html)
 * [InnoDB Purge Scheduling](https://dev.mysql.com/doc/refman/5.6/en/innodb-improved-purge-scheduling.html)
 
-#### [Transactions on InnoDB](https://blogs.oracle.com/mysqlinnodb/)
+### [Transactions on InnoDB](https://blogs.oracle.com/mysqlinnodb/)
 * [Data Organization in InnoDB](https://blogs.oracle.com/mysqlinnodb/entry/data_organization_in_innodb)
 * [Redo Logging in InnoDB](https://blogs.oracle.com/mysqlinnodb/entry/redo_logging_in_innodb)
 * [InnoDB Redundant Row Format](https://blogs.oracle.com/mysqlinnodb/entry/innodb_redundant_row_format)
