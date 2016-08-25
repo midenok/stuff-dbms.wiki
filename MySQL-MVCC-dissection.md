@@ -349,3 +349,5 @@ Undo record comes from rollback pointer of record.
 * [InnoDB Multi-Versioning](https://dev.mysql.com/doc/refman/5.7/en/innodb-multi-versioning.html)
 * [Physical Structure of an InnoDB Index](http://dev.mysql.com/doc/refman/5.7/en/innodb-physical-structure.html)
 * [InnoDB Purge Scheduling](https://dev.mysql.com/doc/refman/5.6/en/innodb-improved-purge-scheduling.html)
+* [Data Organization in InnoDB](https://blogs.oracle.com/mysqlinnodb/entry/data_organization_in_innodb)
+* [Redo Logging in InnoDB](https://blogs.oracle.com/mysqlinnodb/entry/redo_logging_in_innodb)
