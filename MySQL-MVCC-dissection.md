@@ -289,6 +289,21 @@ undo_no: 5 (30-th)
 > Assigns a rollback segment to a transaction in a round-robin fashion.
 > @return	assigned rollback segment instance */
 
+```
+	do {
+		rseg = trx_sys->rseg_array[i];
+		ut_a(rseg == NULL || i == rseg->id);
+
+		i = (rseg == NULL) ? 0 : i + 1;
+
+	} while (rseg == NULL
+		 || (rseg->space == 0
+		     && n_tablespaces > 0
+		     && trx_sys->rseg_array[1] != NULL));
+```
+
+What if all rollback segments are full (rseg->space == 0)? Do we get endless loop here?
+
 #### trx_start_low
 > Starts a transaction. */
 
