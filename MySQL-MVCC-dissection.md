@@ -347,7 +347,7 @@ Undo record comes from rollback pointer of record.
 
 ## Thoughts
 ### On creation of Consistent Read View
-As decribed in [Performance Problem in MySQL 5.5](https://blogs.oracle.com/mysqlinnodb/entry/repeatable_read_isolation_level_in) creation of Consistent Read View requires remembering the active transaction list (though only RW transactions counted since 5.6), so it would be possible to step back past the any of these transactions. This approach is not very effective. Better approach is to assign a stamp which will be equal to a total number of complete transactions (to undo record, along with trx_id). This stamp is not known until the transaction completes, so at first glance this seems to not be possible.
+As decribed in [Performance Problem in MySQL 5.5](https://blogs.oracle.com/mysqlinnodb/entry/repeatable_read_isolation_level_in) creation of Consistent Read View requires remembering the active transaction list (though only RW transactions counted since 5.6), so it would be possible to step back past the any of these transactions. This approach is not very effective. Better approach would be to assign a stamp which will be equal to a total number of complete transactions (to undo record, along with trx_id). This stamp is not known until the transaction completes, so at first glance this seems to not be possible.
 
 ## Links
 * [Clustered and Secondary Indexes](https://dev.mysql.com/doc/refman/5.7/en/innodb-index-types.html)
