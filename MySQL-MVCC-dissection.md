@@ -315,7 +315,7 @@ What if all rollback segments are full (rseg->space == 0)? Do we get endless loo
 * clears `trx->rseg`
 
 ### Objects
-#### trx_sys
+#### trx_sys (global object)
 > The transaction system
 
 ```
