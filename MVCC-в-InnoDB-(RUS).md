@@ -84,6 +84,98 @@
 
 #### Избыточные undo записи
 
+Если транзакция изменяет одну и ту же запись несколько раз, то каждое такое изменение отражается в undo log. Иметь всю историю изменений записи в рамках одной транзакции не представляется необходимым. Транзакция атомарна -- любая другая ACID-транзакция видит состояние либо до, либо после. T.н. dirty reads (READ UNCOMMITTED) видят текущее состояние независимо от транзакций, но им вообще не нужна никакая история. Если нет других причин, по которым транзакция должна сохранять полную историю своих действий, то изменения в рамках одной записи внутри транзакции можно мержить.
+
+## 
 #### Transaction system
 
-Глобальный объект. Содержит списки активных RO и RW транзакций. Список RW транзакций используется для отката в текущую точку времени.
+Глобальный объект (`trx_sys`). Содержит списки активных RO и RW транзакций. Список RW транзакций используется для отката в определённую точку времени.
+
+Также содержит пул rollback сегментов. Из этого пула транзакция получает rollback сегмент (по принципу round-robin):
+
+```
+   1047
+   1048         if (!trx->read_only) {
+   1049                 trx->rseg = trx_assign_rseg_low(
+   1050                         srv_undo_logs, srv_undo_tablespaces);
+   1051         }
+   1052
+```
+
+#### Rollback segment
+
+Содержит списки используемых (`insert_undo_list`, `update_undo_list`) или свободных (`insert_undo_cached`, `update_undo_cached`) undo логов. При необходимости, транзакция получает каждый из двух видов undo лог:
+
+```
+   1254         /* If the undo log is not assigned yet, assign one */
+   1255
+   1256         switch (op_type) {
+   1257         case TRX_UNDO_INSERT_OP:
+   1258                 undo = trx->insert_undo;
+   1259
+   1260                 if (undo == NULL) {
+   1261
+   1262                         err = trx_undo_assign_undo(trx, TRX_UNDO_INSERT);
+   1263                         undo = trx->insert_undo;
+   1264
+   ....                         ...
+   1272                 }
+   1273                 break;
+   1274         default:
+   1275                 ut_ad(op_type == TRX_UNDO_MODIFY_OP);
+   1276
+   1277                 undo = trx->update_undo;
+   1278
+   1279                 if (undo == NULL) {
+   1280                         err = trx_undo_assign_undo(trx, TRX_UNDO_UPDATE);
+   1281                         undo = trx->update_undo;
+   1282
+   ....                         ...
+   1288                 }
+   1289
+   1290                 ut_ad(err == DB_SUCCESS);
+   1291         }
+```
+
+Который либо берётся из пула готовых, либо создаётся новый:
+```
+   1784         undo = trx_undo_reuse_cached(trx, rseg, type, trx->id, &trx->xid,
+   1785                                      &mtr);
+   1786         if (undo == NULL) {
+   1787                 err = trx_undo_create(trx, rseg, type, trx->id, &trx->xid,
+   1788                                       &undo, &mtr);
+   1789                 if (err != DB_SUCCESS) {
+   1790
+   1791                         goto func_exit;
+   1792                 }
+   1793         }
+```
+
+Затем складывается в список активных undo логов:
+```
+   1795         if (type == TRX_UNDO_INSERT) {
+   1796                 UT_LIST_ADD_FIRST(undo_list, rseg->insert_undo_list, undo);
+   1797                 ut_ad(trx->insert_undo == NULL);
+   1798                 trx->insert_undo = undo;
+   1799         } else {
+   1800                 UT_LIST_ADD_FIRST(undo_list, rseg->update_undo_list, undo);
+   1801                 ut_ad(trx->update_undo == NULL);
+   1802                 trx->update_undo = undo;
+   1803         }
+```
+
+Транзакция экслюзивно владеет своими undo log, в которые последовательно записывает все свои действия:
+
+```
+   1306                 switch (op_type) {
+   1307                 case TRX_UNDO_INSERT_OP:
+   1308                         offset = trx_undo_page_report_insert(
+   1309                                 undo_page, trx, index, clust_entry, &mtr);
+   1310                         break;
+   1311                 default:
+   1312                         ut_ad(op_type == TRX_UNDO_MODIFY_OP);
+   1313                         offset = trx_undo_page_report_modify(
+   1314                                 undo_page, trx, index, rec, offsets, update,
+   1315                                 cmpl_info, &mtr);
+   1316                 }
+```
