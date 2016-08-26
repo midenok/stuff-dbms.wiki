@@ -203,3 +203,28 @@ Undo log либо берётся из пула готовых в rollback segmen
    1343         }
 ```
 
+По отмене транзакции старые значения будут восстановлены: 
+
+```
+    301         if (node->state == UNDO_NODE_INSERT) {
+    302
+    303                 err = row_undo_ins(node);
+    304
+    305                 node->state = UNDO_NODE_FETCH_NEXT;
+    306         } else {
+    307                 ut_ad(node->state == UNDO_NODE_MODIFY);
+    308                 err = row_undo_mod(node, thr);
+    309         }
+``` 
+
+```
+    284         /* Try optimistic processing of the record, keeping changes within
+    285         the index page */
+    286
+    287         err = row_undo_mod_clust_low(node, &offsets, &offsets_heap,
+    288                                      heap, &rebuilt_old_pk, sys,
+    289                                      thr, &mtr, online
+    290                                      ? BTR_MODIFY_LEAF | BTR_ALREADY_S_LATCHED
+    291                                      : BTR_MODIFY_LEAF);
+```
+
