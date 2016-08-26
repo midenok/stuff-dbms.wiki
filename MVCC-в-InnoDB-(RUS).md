@@ -104,7 +104,7 @@
 
 #### Rollback segment
 
-Содержит списки используемых (`insert_undo_list`, `update_undo_list`) или свободных (`insert_undo_cached`, `update_undo_cached`) undo логов. При необходимости, транзакция получает каждый из двух видов undo лог:
+Содержит списки используемых (`insert_undo_list`, `update_undo_list`) или свободных (`insert_undo_cached`, `update_undo_cached`) undo логов. При необходимости, транзакция получает каждый из двух видов undo log:
 
 ```
    1254         /* If the undo log is not assigned yet, assign one */
@@ -137,7 +137,7 @@
    1291         }
 ```
 
-Который либо берётся из пула готовых, либо создаётся новый:
+Undo log либо берётся из пула готовых, либо создаётся новый:
 ```
    1784         undo = trx_undo_reuse_cached(trx, rseg, type, trx->id, &trx->xid,
    1785                                      &mtr);
@@ -179,3 +179,24 @@
    1315                                 cmpl_info, &mtr);
    1316                 }
 ```
+
+Затем, после добавления в undo log, синтезируется rollback pointer:
+
+```
+     50         roll_ptr = (roll_ptr_t) is_insert << 55
+     51                 | (roll_ptr_t) rseg_id << 48
+     52                 | (roll_ptr_t) page_no << 16
+     53                 | offset;
+```
+
+Который попадает в поле DB_ROLL_PTR записи дерева clustered index:
+```
+   1337         /* Now we can fill in the roll ptr field in entry */
+   1338
+   1339         if (!(flags & BTR_KEEP_SYS_FLAG)) {
+   1340
+   1341                 row_upd_index_entry_sys_field(entry, index,
+   1342                                               DATA_ROLL_PTR, roll_ptr);
+   1343         }
+```
+
