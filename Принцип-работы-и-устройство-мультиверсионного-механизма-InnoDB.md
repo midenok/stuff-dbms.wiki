@@ -216,7 +216,11 @@ Undo log либо берётся из пула готовых в rollback segmen
     308                 err = row_undo_mod(node, thr);
     309         }
 ``` 
-
+```
+   1121
+   1122         row_undo_mod_parse_undo_rec(node, dict_locked);
+   1123
+```
 ```
     284         /* Try optimistic processing of the record, keeping changes within
     285         the index page */
