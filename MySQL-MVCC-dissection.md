@@ -268,6 +268,42 @@ undo_no: 5 (30-th)
 #26 0x00007fe616d05b5d in clone () at ../sysdeps/unix/sysv/linux/x86_64/clone.S:109
 ```
 
+### Transaction abort
+#### After 1 record inserted
+```
+#0  row_undo (node=0x7f9f07c37078, thr=0x7f9f10fd2040) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0undo.cc:303
+#1  0x0000000000bdbf43 in row_undo_step (thr=0x7f9f10fd2040) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0undo.cc:350
+#2  0x0000000000b6076e in que_thr_step (thr=0x7f9f10fd2040) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/que/que0que.cc:1087
+#3  0x0000000000b6099d in que_run_threads_low (thr=0x7f9f10fd2040) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/que/que0que.cc:1151
+#4  0x0000000000b60b3f in que_run_threads (thr=0x7f9f10fd2040) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/que/que0que.cc:1192
+#5  0x0000000000c216a9 in trx_rollback_to_savepoint_low (trx=0x7f9f07cd9678, savept=0x0) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0roll.cc:117
+#6  0x0000000000c21a0e in trx_rollback_for_mysql_low (trx=0x7f9f07cd9678) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0roll.cc:180
+#7  0x0000000000c21d3e in trx_rollback_for_mysql (trx=0x7f9f07cd9678) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0roll.cc:211
+#8  0x0000000000a8a628 in innobase_rollback (hton=0x7f9f2ec58cf0, thd=0x7f9f18774070, rollback_trx=true) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/handler/ha_innodb.cc:4945
+#9  0x00000000008c78b8 in ha_rollback_trans (thd=0x7f9f18774070, all=true) at /home/midenok/src/mariadb/mariadb_10.2/sql/handler.cc:1658
+#10 0x00000000007ce251 in trans_rollback (thd=0x7f9f18774070) at /home/midenok/src/mariadb/mariadb_10.2/sql/transaction.cc:343
+#11 0x000000000063ad7c in THD::cleanup (this=0x7f9f18774070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_class.cc:1587
+#12 0x00000000005abdca in thd_cleanup (thd=0x7f9f18774070) at /home/midenok/src/mariadb/mariadb_10.2/sql/mysqld.cc:2813
+#13 0x00000000005abfce in unlink_thd (thd=0x7f9f18774070) at /home/midenok/src/mariadb/mariadb_10.2/sql/mysqld.cc:2897
+#14 0x00000000005ac419 in one_thread_per_connection_end (thd=0x7f9f18774070, put_in_cache=true) at /home/midenok/src/mariadb/mariadb_10.2/sql/mysqld.cc:3025
+#15 0x00000000007b8d62 in do_handle_one_connection (thd_arg=0x7f9f186bb070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_connect.cc:1369
+#16 0x00000000007b898c in handle_one_connection (arg=0x7f9f186bb070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_connect.cc:1262
+#17 0x00007f9f301096fa in start_thread (arg=0x7f9f3188e700) at pthread_create.c:333
+#18 0x00007f9f2f7b6b5d in clone () at ../sysdeps/unix/sysv/linux/x86_64/clone.S:109
+```
+
+#### After some X rollbacks
+```
+Thread 18 "mysqld" hit Breakpoint 4, trx_purge_attach_undo_recs (n_purge_threads=1, purge_sys=0x7f9f2ec4d278, limit=0x7f9f2ec4d3c8, batch_size=300) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0purge.cc:1051
+1051                            ib_vector_push(node->undo_recs, purge_rec);
+#0  trx_purge_attach_undo_recs (n_purge_threads=1, purge_sys=0x7f9f2ec4d278, limit=0x7f9f2ec4d3c8, batch_size=300) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0purge.cc:1051
+#1  0x0000000000c15f97 in trx_purge (n_purge_threads=1, batch_size=300, truncate=false) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0purge.cc:1220
+#2  0x0000000000bf8985 in srv_do_purge (n_threads=1, n_total_purged=0x7f9f0dffbe90) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/srv/srv0srv.cc:3437
+#3  0x0000000000bf906e in srv_purge_coordinator_thread (arg=0x0) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/srv/srv0srv.cc:3617
+#4  0x00007f9f301096fa in start_thread (arg=0x7f9f0dffc700) at pthread_create.c:333
+#5  0x00007f9f2f7b6b5d in clone () at ../sysdeps/unix/sysv/linux/x86_64/clone.S:109
+```
+
 ## Code notes
 ### Functions
 #### trx_undo_report_row_operation
