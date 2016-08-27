@@ -314,6 +314,31 @@ Purge thread is suspended here:
    3605                 }
 ```
 
+Purge thread is awaken here:
+```
+#0  srv_wake_purge_thread_if_not_active () at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/srv/srv0srv.cc:2737
+#1  0x0000000000c13ea1 in trx_purge_add_update_undo_to_history (trx=0x7f77b1cc3678, undo_page=0x7f77cb7a8000 "\320\326", <incomplete sequence \372\216>, mtr=0x7f77dbce6610) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0purge.cc:268
+#2  0x0000000000c38ddc in trx_undo_update_cleanup (trx=0x7f77b1cc3678, undo_page=0x7f77cb7a8000 "\320\326", <incomplete sequence \372\216>, mtr=0x7f77dbce6610) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0undo.cc:1934
+#3  0x0000000000c2f8fa in trx_write_serialisation_history (trx=0x7f77b1cc3678, mtr=0x7f77dbce6610) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0trx.cc:1225
+#4  0x0000000000c30a6f in trx_commit_low (trx=0x7f77b1cc3678, mtr=0x7f77dbce6610) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0trx.cc:1626
+#5  0x0000000000c30b34 in trx_commit (trx=0x7f77b1cc3678) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0trx.cc:1673
+#6  0x0000000000c23f04 in trx_rollback_finish (trx=0x7f77b1cc3678) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0roll.cc:1338
+#7  0x0000000000c216d4 in trx_rollback_to_savepoint_low (trx=0x7f77b1cc3678, savept=0x0) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0roll.cc:125
+#8  0x0000000000c21a0e in trx_rollback_for_mysql_low (trx=0x7f77b1cc3678) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0roll.cc:180
+#9  0x0000000000c21d3e in trx_rollback_for_mysql (trx=0x7f77b1cc3678) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0roll.cc:211
+#10 0x0000000000a8a628 in innobase_rollback (hton=0x7f77d9058cf0, thd=0x7f77c2abd070, rollback_trx=true) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/handler/ha_innodb.cc:4945
+#11 0x00000000008c78b8 in ha_rollback_trans (thd=0x7f77c2abd070, all=true) at /home/midenok/src/mariadb/mariadb_10.2/sql/handler.cc:1658
+#12 0x00000000007ce251 in trans_rollback (thd=0x7f77c2abd070) at /home/midenok/src/mariadb/mariadb_10.2/sql/transaction.cc:343
+#13 0x000000000063ad7c in THD::cleanup (this=0x7f77c2abd070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_class.cc:1587
+#14 0x00000000005abdca in thd_cleanup (thd=0x7f77c2abd070) at /home/midenok/src/mariadb/mariadb_10.2/sql/mysqld.cc:2813
+#15 0x00000000005abfce in unlink_thd (thd=0x7f77c2abd070) at /home/midenok/src/mariadb/mariadb_10.2/sql/mysqld.cc:2897
+#16 0x00000000005ac419 in one_thread_per_connection_end (thd=0x7f77c2abd070, put_in_cache=true) at /home/midenok/src/mariadb/mariadb_10.2/sql/mysqld.cc:3025
+#17 0x00000000007b8d62 in do_handle_one_connection (thd_arg=0x7f77c2abd070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_connect.cc:1369
+#18 0x00000000007b898c in handle_one_connection (arg=0x7f77c2abd070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_connect.cc:1262
+#19 0x00007f77da5626fa in start_thread (arg=0x7f77dbce7700) at pthread_create.c:333
+#20 0x00007f77d9c0fb5d in clone () at ../sysdeps/unix/sysv/linux/x86_64/clone.S:109
+```
+
 ## Code notes
 ### Functions
 #### trx_undo_report_row_operation
