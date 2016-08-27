@@ -449,6 +449,7 @@ There is no need to accumulate undo history in scope of single transaction, beca
 When repeated update occurs on same record within the scope of single transaction, it should merge the update with previous corresponding undo record, not to add a new one. Thus, we will get one undo record per row per transaction.
 
 ## Links
+### Refman
 * [Clustered and Secondary Indexes](https://dev.mysql.com/doc/refman/5.7/en/innodb-index-types.html)
 * [InnoDB Multi-Versioning](https://dev.mysql.com/doc/refman/5.7/en/innodb-multi-versioning.html)
 * [Physical Structure of an InnoDB Index](http://dev.mysql.com/doc/refman/5.7/en/innodb-physical-structure.html)
@@ -459,3 +460,7 @@ When repeated update occurs on same record within the scope of single transactio
 * [Redo Logging in InnoDB](https://blogs.oracle.com/mysqlinnodb/entry/redo_logging_in_innodb)
 * [InnoDB Redundant Row Format](https://blogs.oracle.com/mysqlinnodb/entry/innodb_redundant_row_format)
 * [Repeatable Read Isolation Level in InnoDB - How Consistent Read View Works](https://blogs.oracle.com/mysqlinnodb/entry/repeatable_read_isolation_level_in)
+
+### More
+* [How InnoDB performs a checkpoint](http://www.xaprb.com/blog/2011/01/29/how-innodb-performs-a-checkpoint/)
+* [How InnoDB handles REDO logging](https://www.percona.com/blog/2011/02/03/how-innodb-handles-redo-logging/)
