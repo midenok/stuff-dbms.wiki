@@ -304,6 +304,16 @@ Thread 18 "mysqld" hit Breakpoint 4, trx_purge_attach_undo_recs (n_purge_threads
 #5  0x00007f9f2f7b6b5d in clone () at ../sysdeps/unix/sysv/linux/x86_64/clone.S:109
 ```
 
+Purge thread is suspended here:
+```
+   3600                 if (srv_shutdown_state == SRV_SHUTDOWN_NONE
+   3601                     && (purge_sys->state == PURGE_STATE_STOP
+   3602                         || n_total_purged == 0)) {
+   3603
+   3604                         srv_purge_coordinator_suspend(slot, rseg_history_len);
+   3605                 }
+```
+
 ## Code notes
 ### Functions
 #### trx_undo_report_row_operation
@@ -378,7 +388,14 @@ DB_LOCK_TABLE_FULL, DB_CORRUPTION, DB_SEARCH_ABORTED_BY_USER or
 DB_TOO_BIG_RECORD */
 
 Does actual job for SELECT.
- 
+
+#### srv_wake_purge_thread_if_not_active
+> Tells the purge thread that there has been activity in the database
+and wakes up the purge thread if it is suspended (not sleeping).  Note
+that there is a small chance that the purge thread stays suspended
+(we do not protect our check with the srv_sys_t:mutex and the
+purge_sys->latch, for performance reasons). */
+
 ### Objects
 #### trx_sys (global object)
 > The transaction system
