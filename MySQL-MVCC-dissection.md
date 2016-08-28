@@ -393,7 +393,7 @@ Purge thread is awaken here:
 #19 0x00007fadec854b5d in clone () at ../sysdeps/unix/sysv/linux/x86_64/clone.S:109
 ```
 
-##### In `btr_cur_optimistic_insert`:
+##### In `btr_cur_optimistic_insert` (add UNDO record, then add REDO record):
 ```
    1553         /* Check locks and write to the undo log, if specified */
    1554         err = btr_cur_ins_lock_and_undo(flags, cursor, entry,
