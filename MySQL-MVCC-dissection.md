@@ -25,6 +25,7 @@ end
 
 sleep 1000000
 ```
+### Read/Write UNDO records
 #### INSERT INTO t (a, b) VALUES (#{i}, 0)
 
 Executes once per `#{i}`:
@@ -64,7 +65,7 @@ Inside `btr_cur_ins_lock_and_undo` sets rollback pointer:
 	}
 ```
 
-#### UPDATE t SET b=#{i}
+#### UPDATE t SET b=#{i}d
 
 Executes N times per `#{i}`, once per each record (N is size of UPDATE):
 ```
@@ -337,6 +338,55 @@ Purge thread is awaken here:
 #18 0x00000000007b898c in handle_one_connection (arg=0x7f77c2abd070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_connect.cc:1262
 #19 0x00007f77da5626fa in start_thread (arg=0x7f77dbce7700) at pthread_create.c:333
 #20 0x00007f77d9c0fb5d in clone () at ../sysdeps/unix/sysv/linux/x86_64/clone.S:109
+```
+
+### Write REDO log record
+#### After INSERT
+```
+#0  btr_cur_update_in_place_log (flags=2, rec=0x7fadde0ac07d "", index=0x7fadc9c4cc78, update=0x7fadc4cddbd8, trx_id=25861, roll_ptr=1407375958609444, mtr=0x7fadee928e50) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/btr/btr0cur.cc:1927
+#1  0x0000000000c67ef3 in btr_cur_update_in_place (flags=2, cursor=0x7fadc4c0e7f8, offsets=0x7fadee928b30, update=0x7fadc4cddbd8, cmpl_info=1, thr=0x7fadc4cddd80, trx_id=25861, mtr=0x7fadee928e50) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/btr/btr0cur.cc:2266
+#2  0x0000000000c6840e in btr_cur_optimistic_update (flags=2, cursor=0x7fadc4c0e7f8, offsets=0x7fadee928a38, heap=0x7fadee928ae0, update=0x7fadc4cddbd8, cmpl_info=1, thr=0x7fadc4cddd80, trx_id=25861, mtr=0x7fadee928e50) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/btr/btr0cur.cc:2382
+#3  0x0000000000be60e4 in row_upd_clust_rec (node=0x7fadc4cddad0, index=0x7fadc9c4cc78, offsets=0x7fadee928b30, offsets_heap=0x7fadee928ae0, thr=0x7fadc4cddd80, mtr=0x7fadee928e50) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0upd.cc:2380
+#4  0x0000000000be6dfa in row_upd_clust_step (node=0x7fadc4cddad0, thr=0x7fadc4cddd80) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0upd.cc:2756
+#5  0x0000000000be706d in row_upd (node=0x7fadc4cddad0, thr=0x7fadc4cddd80) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0upd.cc:2846
+#6  0x0000000000be74e3 in row_upd_step (thr=0x7fadc4cddd80) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0upd.cc:2998
+#7  0x0000000000ba756b in row_update_for_mysql (mysql_rec=0x7fadebc2b098 "\377\001", prebuilt=0x7fadc4cdd078) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0mysql.cc:1812
+#8  0x0000000000a92df9 in ha_innobase::update_row (this=0x7fadc4c57088, old_row=0x7fadebc2b098 "\377\001", new_row=0x7fadebc2b088 "\377\001") at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/handler/ha_innodb.cc:9341
+#9  0x00000000008d2afb in handler::ha_update_row (this=0x7fadc4c57088, old_data=0x7fadebc2b098 "\377\001", new_data=0x7fadebc2b088 "\377\001") at /home/midenok/src/mariadb/mariadb_10.2/sql/handler.cc:5914
+#10 0x000000000076064f in mysql_update (thd=Reading in symbols for /home/midenok/src/mariadb/mariadb_10.2/sql/sql_class.cc...done.
+0x7fadcdf8f070, table_list=0x7fadc4c22158, fields=..., values=..., conds=Reading in symbols for /home/midenok/src/mariadb/mariadb_10.2/sql/item.cc...done.
+0x0, order_num=0, order=0x0, limit=18446744073709551615, handle_duplicates=DUP_ERROR, ignore=false, found_return=0x7fadee92a260, updated_return=0x7fadee92a2f0) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_update.cc:830
+#11 0x0000000000681803 in mysql_execute_command (thd=0x7fadcdf8f070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:3747
+#12 0x000000000068d168 in mysql_parse (thd=0x7fadcdf8f070, rawbuf=0x7fadc4c22088 "UPDATE t SET b=1", length=16, parser_state=0x7fadee92afa0) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:7314
+#13 0x000000000067b634 in dispatch_command (command=COM_QUERY, thd=0x7fadcdf8f070, packet=0x7fadcdee1071 "UPDATE t SET b=1", packet_length=16) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:1486
+#14 0x000000000067a341 in do_command (thd=0x7fadcdf8f070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:1107
+#15 0x00000000007b8c4c in do_handle_one_connection (thd_arg=0x7fadcdf8f070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_connect.cc:1350
+#16 0x00000000007b898c in handle_one_connection (arg=0x7fadcdf8f070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_connect.cc:1262
+#17 0x00007faded1a76fa in start_thread (arg=0x7fadee92c700) at pthread_create.c:333
+#18 0x00007fadec854b5d in clone () at ../sysdeps/unix/sysv/linux/x86_64/clone.S:109
+```
+
+#### After UPDATE
+```
+#0  btr_cur_update_in_place_log (flags=2, rec=0x7fadde0ac07d "", index=0x7fadc9c4cc78, update=0x7fadc4cddbd8, trx_id=25861, roll_ptr=1407375958609477, mtr=0x7fadee928e50) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/btr/btr0cur.cc:1927
+#1  0x0000000000c67ef3 in btr_cur_update_in_place (flags=2, cursor=0x7fadc4c0e7f8, offsets=0x7fadee928b30, update=0x7fadc4cddbd8, cmpl_info=1, thr=0x7fadc4cddd80, trx_id=25861, mtr=0x7fadee928e50) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/btr/btr0cur.cc:2266
+#2  0x0000000000c6840e in btr_cur_optimistic_update (flags=2, cursor=0x7fadc4c0e7f8, offsets=0x7fadee928a38, heap=0x7fadee928ae0, update=0x7fadc4cddbd8, cmpl_info=1, thr=0x7fadc4cddd80, trx_id=25861, mtr=0x7fadee928e50) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/btr/btr0cur.cc:2382
+#3  0x0000000000be60e4 in row_upd_clust_rec (node=0x7fadc4cddad0, index=0x7fadc9c4cc78, offsets=0x7fadee928b30, offsets_heap=0x7fadee928ae0, thr=0x7fadc4cddd80, mtr=0x7fadee928e50) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0upd.cc:2380
+#4  0x0000000000be6dfa in row_upd_clust_step (node=0x7fadc4cddad0, thr=0x7fadc4cddd80) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0upd.cc:2756
+#5  0x0000000000be706d in row_upd (node=0x7fadc4cddad0, thr=0x7fadc4cddd80) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0upd.cc:2846
+#6  0x0000000000be74e3 in row_upd_step (thr=0x7fadc4cddd80) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0upd.cc:2998
+#7  0x0000000000ba756b in row_update_for_mysql (mysql_rec=0x7fadebc2b098 "\377\001", prebuilt=0x7fadc4cdd078) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0mysql.cc:1812
+#8  0x0000000000a92df9 in ha_innobase::update_row (this=0x7fadc4c57088, old_row=0x7fadebc2b098 "\377\001", new_row=0x7fadebc2b088 "\377\001") at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/handler/ha_innodb.cc:9341
+#9  0x00000000008d2afb in handler::ha_update_row (this=0x7fadc4c57088, old_data=0x7fadebc2b098 "\377\001", new_data=0x7fadebc2b088 "\377\001") at /home/midenok/src/mariadb/mariadb_10.2/sql/handler.cc:5914
+#10 0x000000000076064f in mysql_update (thd=0x7fadcdf8f070, table_list=0x7fadc4c22158, fields=..., values=..., conds=0x0, order_num=0, order=0x0, limit=18446744073709551615, handle_duplicates=DUP_ERROR, ignore=false, found_return=0x7fadee92a260, updated_return=0x7fadee92a2f0) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_update.cc:830
+#11 0x0000000000681803 in mysql_execute_command (thd=0x7fadcdf8f070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:3747
+#12 0x000000000068d168 in mysql_parse (thd=0x7fadcdf8f070, rawbuf=0x7fadc4c22088 "UPDATE t SET b=2", length=16, parser_state=0x7fadee92afa0) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:7314
+#13 0x000000000067b634 in dispatch_command (command=COM_QUERY, thd=0x7fadcdf8f070, packet=0x7fadcdee1071 "UPDATE t SET b=2", packet_length=16) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:1486
+#14 0x000000000067a341 in do_command (thd=0x7fadcdf8f070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:1107
+#15 0x00000000007b8c4c in do_handle_one_connection (thd_arg=0x7fadcdf8f070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_connect.cc:1350
+#16 0x00000000007b898c in handle_one_connection (arg=0x7fadcdf8f070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_connect.cc:1262
+#17 0x00007faded1a76fa in start_thread (arg=0x7fadee92c700) at pthread_create.c:333
+#18 0x00007fadec854b5d in clone () at ../sysdeps/unix/sysv/linux/x86_64/clone.S:109
 ```
 
 ## Code notes
