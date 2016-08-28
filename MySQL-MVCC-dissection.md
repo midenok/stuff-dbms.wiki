@@ -466,29 +466,6 @@ Purge thread is awaken here:
 #22 0x00007fadec854b5d in clone () at ../sysdeps/unix/sysv/linux/x86_64/clone.S:109
 ```
 
-```
-#0  mtr_commit (mtr=0x7fadee929060) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/mtr/mtr0mtr.cc:315
-#1  0x0000000000b8bd93 in row_ins_clust_index_entry_low (flags=0, mode=2, index=0x7fadc9c4cc78, n_uniq=1, entry=0x7fadc4cbb378, n_ext=0, thr=0x7fadc4cdd7a8) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0ins.cc:2613
-#2  0x0000000000b8ccbe in row_ins_clust_index_entry (index=0x7fadc9c4cc78, entry=0x7fadc4cbb378, thr=0x7fadc4cdd7a8, n_ext=0) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0ins.cc:3001
-#3  0x0000000000b8cfce in row_ins_index_entry (index=0x7fadc9c4cc78, entry=0x7fadc4cbb378, thr=0x7fadc4cdd7a8) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0ins.cc:3099
-#4  0x0000000000b8d292 in row_ins_index_entry_step (node=0x7fadc4cdd568, thr=0x7fadc4cdd7a8) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0ins.cc:3176
-#5  0x0000000000b8d5b4 in row_ins (node=0x7fadc4cdd568, thr=0x7fadc4cdd7a8) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0ins.cc:3316
-#6  0x0000000000b8d90e in row_ins_step (thr=0x7fadc4cdd7a8) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0ins.cc:3441
-#7  0x0000000000ba687c in row_insert_for_mysql (mysql_rec=0x7fadebc2b088 "\377\001", prebuilt=0x7fadc4cdd078) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0mysql.cc:1375
-#8  0x0000000000a916bb in ha_innobase::write_row (this=0x7fadc4c57088, record=0x7fadebc2b088 "\377\001") at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/handler/ha_innodb.cc:8720
-#9  0x00000000008d27df in handler::ha_write_row (this=0x7fadc4c57088, buf=0x7fadebc2b088 "\377\001") at /home/midenok/src/mariadb/mariadb_10.2/sql/handler.cc:5881
-#10 0x000000000065f22b in write_record (thd=0x7fadcdfd7070, table=0x7fadc4c98e70, info=0x7fadee929eb0) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_insert.cc:1882
-#11 0x000000000065cc6a in mysql_insert (thd=0x7fadcdfd7070, table_list=0x7fadc4c22180, fields=..., values_list=..., update_fields=..., update_values=..., duplic=DUP_ERROR, ignore=false) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_insert.cc:991
-#12 0x0000000000681e7a in mysql_execute_command (thd=0x7fadcdfd7070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:3894
-#13 0x000000000068d168 in mysql_parse (thd=0x7fadcdfd7070, rawbuf=0x7fadc4c22088 "INSERT INTO t (a, b) VALUES (1, 0)", length=34, parser_state=0x7fadee92afa0) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:7314
-#14 0x000000000067b634 in dispatch_command (command=COM_QUERY, thd=0x7fadcdfd7070, packet=0x7fadcdfdd071 "INSERT INTO t (a, b) VALUES (1, 0)", packet_length=34) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:1486
-#15 0x000000000067a341 in do_command (thd=0x7fadcdfd7070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:1107
-#16 0x00000000007b8c4c in do_handle_one_connection (thd_arg=0x7fadcdf8f070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_connect.cc:1350
-#17 0x00000000007b898c in handle_one_connection (arg=0x7fadcdf8f070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_connect.cc:1262
-#18 0x00007faded1a76fa in start_thread (arg=0x7fadee92c700) at pthread_create.c:333
-#19 0x00007fadec854b5d in clone () at ../sysdeps/unix/sysv/linux/x86_64/clone.S:109
-```
-
 #### REDO record on INSERT
 ```
 #0  mtr_commit (mtr=0x7fadee929060) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/mtr/mtr0mtr.cc:315
