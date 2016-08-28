@@ -619,3 +619,4 @@ When repeated update occurs on same record within the scope of single transactio
 ### More
 * [How InnoDB performs a checkpoint](http://www.xaprb.com/blog/2011/01/29/how-innodb-performs-a-checkpoint/)
 * [How InnoDB handles REDO logging](https://www.percona.com/blog/2011/02/03/how-innodb-handles-redo-logging/)
+* [The basics of InnoDB space file layout](https://blog.jcole.us/2013/01/03/the-basics-of-innodb-space-file-layout/)
