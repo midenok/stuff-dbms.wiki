@@ -410,6 +410,45 @@ Purge thread is awaken here:
    1576                 reorg = page_cursor_rec != page_cur_get_rec(page_cursor);
    1577         }
 ```
+
+### Commit mini-transaction
+#### UNDO record on INSERT
+```
+#0  mtr_commit (mtr=0x7fadee9279d0) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/mtr/mtr0mtr.cc:315
+#1  0x0000000000adbe30 in ibuf_mtr_commit (mtr=0x7fadee9279d0) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/include/ibuf0ibuf.ic:58
+#2  0x0000000000ae60b0 in ibuf_merge_or_delete_for_page (block=0x0, space=0, page_no=16420, zip_size=0, update_ibuf_bitmap=1) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/ibuf/ibuf0ibuf.cc:4713
+#3  0x0000000000c9544a in buf_page_create (space=0, offset=16420, zip_size=0, mtr=0x7fadee928330) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/buf/buf0buf.cc:4324
+#4  0x0000000000d1f93e in fsp_page_create (space=0, zip_size=0, page_no=16420, mtr=0x7fadee928330, init_mtr=0x7fadee928330) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/fsp/fsp0fsp.cc:1305
+#5  0x0000000000d1fee3 in fsp_alloc_free_page (space=0, zip_size=0, hint=0, mtr=0x7fadee928330, init_mtr=0x7fadee928330) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/fsp/fsp0fsp.cc:1442
+#6  0x0000000000d23242 in fseg_alloc_free_page_low (space=0, zip_size=0, seg_inode=0x7fadde08a432 "", hint=0, direction=111 'o', mtr=0x7fadee928330, init_mtr=0x7fadee928330) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/fsp/fsp0fsp.cc:2500
+#7  0x0000000000d21cac in fseg_create_general (space=0, page=0, byte_offset=60, has_done_reservation=1, mtr=0x7fadee928330) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/fsp/fsp0fsp.cc:2102
+#8  0x0000000000c35ae1 in trx_undo_seg_create (rseg=0x7fadebc6e478, rseg_hdr=0x7fadde330026 "\377\377\377\376", type=1, id=0x7fadee9282b0, undo_page=0x7fadee9282b8, mtr=0x7fadee928330) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0undo.cc:477
+#9  0x0000000000c3811f in trx_undo_create (trx=0x7fadc4cc3678, rseg=0x7fadebc6e478, type=1, trx_id=25882, xid=0x7fadc4cc3810, undo=0x7fadee928320, mtr=0x7fadee928330) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0undo.cc:1593
+#10 0x0000000000c38902 in trx_undo_assign_undo (trx=0x7fadc4cc3678, type=1) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0undo.cc:1788
+#11 0x0000000000c1e7f5 in trx_undo_report_row_operation (flags=0, op_type=1, thr=0x7fadc4cdd7a8, index=0x7fadc9c4cc78, clust_entry=0x7fadc4cbb378, update=0x0, cmpl_info=0, rec=0x0, offsets=0x0, roll_ptr=0x7fadee928e00) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0rec.cc:1262
+#12 0x0000000000c65ebf in btr_cur_ins_lock_and_undo (flags=0, cursor=0x7fadee928fe0, entry=0x7fadc4cbb378, thr=0x7fadc4cdd7a8, mtr=0x7fadee929060, inherit=0x7fadee928e98) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/btr/btr0cur.cc:1331
+#13 0x0000000000c665ec in btr_cur_optimistic_insert (flags=0, cursor=0x7fadee928fe0, offsets=0x7fadee928f98, heap=0x7fadee928fa8, entry=0x7fadc4cbb378, rec=0x7fadee928fb0, big_rec=0x7fadee928fa0, n_ext=0, thr=0x7fadc4cdd7a8, mtr=0x7fadee929060) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/btr/btr0cur.cc:1555
+#14 0x0000000000b8bb26 in row_ins_clust_index_entry_low (flags=0, mode=2, index=0x7fadc9c4cc78, n_uniq=1, entry=0x7fadc4cbb378, n_ext=0, thr=0x7fadc4cdd7a8) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0ins.cc:2558
+#15 0x0000000000b8ccbe in row_ins_clust_index_entry (index=0x7fadc9c4cc78, entry=0x7fadc4cbb378, thr=0x7fadc4cdd7a8, n_ext=0) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0ins.cc:3001
+#16 0x0000000000b8cfce in row_ins_index_entry (index=0x7fadc9c4cc78, entry=0x7fadc4cbb378, thr=0x7fadc4cdd7a8) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0ins.cc:3099
+#17 0x0000000000b8d292 in row_ins_index_entry_step (node=0x7fadc4cdd568, thr=0x7fadc4cdd7a8) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0ins.cc:3176
+#18 0x0000000000b8d5b4 in row_ins (node=0x7fadc4cdd568, thr=0x7fadc4cdd7a8) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0ins.cc:3316
+#19 0x0000000000b8d90e in row_ins_step (thr=0x7fadc4cdd7a8) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0ins.cc:3441
+#20 0x0000000000ba687c in row_insert_for_mysql (mysql_rec=0x7fadebc2b088 "\377\001", prebuilt=0x7fadc4cdd078) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/row/row0mysql.cc:1375
+#21 0x0000000000a916bb in ha_innobase::write_row (this=0x7fadc4c57088, record=0x7fadebc2b088 "\377\001") at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/handler/ha_innodb.cc:8720
+#22 0x00000000008d27df in handler::ha_write_row (this=0x7fadc4c57088, buf=0x7fadebc2b088 "\377\001") at /home/midenok/src/mariadb/mariadb_10.2/sql/handler.cc:5881
+#23 0x000000000065f22b in write_record (thd=0x7fadcdfd7070, table=0x7fadc4c98e70, info=0x7fadee929eb0) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_insert.cc:1882
+#24 0x000000000065cc6a in mysql_insert (thd=0x7fadcdfd7070, table_list=0x7fadc4c22180, fields=..., values_list=..., update_fields=..., update_values=..., duplic=DUP_ERROR, ignore=false) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_insert.cc:991
+#25 0x0000000000681e7a in mysql_execute_command (thd=0x7fadcdfd7070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:3894
+#26 0x000000000068d168 in mysql_parse (thd=0x7fadcdfd7070, rawbuf=0x7fadc4c22088 "INSERT INTO t (a, b) VALUES (1, 0)", length=34, parser_state=0x7fadee92afa0) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:7314
+#27 0x000000000067b634 in dispatch_command (command=COM_QUERY, thd=0x7fadcdfd7070, packet=0x7fadcdfdd071 "INSERT INTO t (a, b) VALUES (1, 0)", packet_length=34) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:1486
+#28 0x000000000067a341 in do_command (thd=0x7fadcdfd7070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:1107
+#29 0x00000000007b8c4c in do_handle_one_connection (thd_arg=0x7fadcdf8f070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_connect.cc:1350
+#30 0x00000000007b898c in handle_one_connection (arg=0x7fadcdf8f070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_connect.cc:1262
+#31 0x00007faded1a76fa in start_thread (arg=0x7fadee92c700) at pthread_create.c:333
+#32 0x00007fadec854b5d in clone () at ../sysdeps/unix/sysv/linux/x86_64/clone.S:109
+```
+
 ## Code notes
 ### Functions
 #### trx_undo_report_row_operation
