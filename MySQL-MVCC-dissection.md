@@ -412,13 +412,13 @@ Purge thread is awaken here:
 ```
 
 ### Commit mini-transaction
-#### UNDO log creation
+#### REDO record on UNDO log creation
 ```
 #0  mtr_commit (mtr=0x7fadee928330) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/mtr/mtr0mtr.cc:315
 #1  0x0000000000c38a51 in trx_undo_assign_undo (trx=0x7fadc4cc3678, type=1) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0undo.cc:1811
 ```
 
-#### UNDO record on INSERT, UPDATE (see above for full stack)
+#### REDO record on UNDO record on INSERT, UPDATE (see above for full stack)
 ```
 #0  mtr_commit (mtr=0x7fadee9288b0) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/mtr/mtr0mtr.cc:315
 #1  0x0000000000c1ebcf in trx_undo_report_row_operation (flags=0, op_type=1, thr=0x7fadc4cdd7a8, index=0x7fadc9c4cc78, clust_entry=0x7fadc4cbb378, update=0x0, cmpl_info=0, rec=0x0, offsets=0x0, roll_ptr=0x7fadee928e00) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0rec.cc:1354
@@ -469,7 +469,7 @@ Purge thread is awaken here:
 #16 0x00007f266fc8fb5d in clone () at ../sysdeps/unix/sysv/linux/x86_64/clone.S:109
 ```
 
-#### COMMIT
+#### REDO record on COMMIT
 ```
 #0  mtr_commit (mtr=0x7f2671d645c0) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/mtr/mtr0mtr.cc:315
 #1  0x0000000000c30a7b in trx_commit_low (trx=0x7f26470c3678, mtr=0x7f2671d645c0) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0trx.cc:1645
