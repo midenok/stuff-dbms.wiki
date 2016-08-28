@@ -620,3 +620,5 @@ When repeated update occurs on same record within the scope of single transactio
 * [How InnoDB performs a checkpoint](http://www.xaprb.com/blog/2011/01/29/how-innodb-performs-a-checkpoint/)
 * [How InnoDB handles REDO logging](https://www.percona.com/blog/2011/02/03/how-innodb-handles-redo-logging/)
 * [The basics of InnoDB space file layout](https://blog.jcole.us/2013/01/03/the-basics-of-innodb-space-file-layout/)
+* [Diagrams for InnoDB data structures and behaviors (Git)](https://github.com/jeremycole/innodb_diagrams)
+* [A parser for InnoDB file formats, in Ruby](https://github.com/jeremycole/innodb_ruby/)
