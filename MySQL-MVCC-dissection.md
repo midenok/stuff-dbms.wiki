@@ -393,6 +393,23 @@ Purge thread is awaken here:
 #19 0x00007fadec854b5d in clone () at ../sysdeps/unix/sysv/linux/x86_64/clone.S:109
 ```
 
+##### In `btr_cur_optimistic_insert`:
+```
+   1553         /* Check locks and write to the undo log, if specified */
+   1554         err = btr_cur_ins_lock_and_undo(flags, cursor, entry,
+   1555                                         thr, mtr, &inherit);
+   1556
+   ....         ...
+   1569
+   1570         /* Now, try the insert */
+   1571
+   1572         {
+   1573                 const rec_t* page_cursor_rec = page_cur_get_rec(page_cursor);
+   1574                 *rec = page_cur_tuple_insert(page_cursor, entry, index,
+   1575                                              offsets, heap, n_ext, mtr);
+   1576                 reorg = page_cursor_rec != page_cur_get_rec(page_cursor);
+   1577         }
+```
 ## Code notes
 ### Functions
 #### trx_undo_report_row_operation
