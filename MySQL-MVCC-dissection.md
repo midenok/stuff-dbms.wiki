@@ -341,7 +341,7 @@ Purge thread is awaken here:
 ```
 
 ### Write REDO log record
-#### After INSERT
+#### On INSERT
 ```
 #0  mlog_open_and_write_index (mtr=0x7fadee929060, rec=0x7fadde0ac07d "", index=0x7fadc9c4cc78, type=38 '&', size=274) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/mtr/mtr0log.cc:461
 #1  0x0000000000b38caa in page_cur_insert_rec_write_log (insert_rec=0x7fadde0ac07d "", rec_size=26, cursor_rec=0x7fadde0ac063 "infimum", index=0x7fadc9c4cc78, mtr=0x7fadee929060) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/page/page0cur.cc:656
@@ -369,7 +369,7 @@ Purge thread is awaken here:
 #23 0x00007fadec854b5d in clone () at ../sysdeps/unix/sysv/linux/x86_64/clone.S:109
 ```
 
-#### After UPDATE
+#### On UPDATE
 ```
 #0  mlog_open_and_write_index (mtr=0x7fadee928e50, rec=0x7fadde0ac07d "", index=0x7fadc9c4cc78, type=41 ')', size=280) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/mtr/mtr0log.cc:461
 #1  0x0000000000c673ba in btr_cur_update_in_place_log (flags=2, rec=0x7fadde0ac07d "", index=0x7fadc9c4cc78, update=0x7fadc4cddbd8, trx_id=25876, roll_ptr=3659174720570443, mtr=0x7fadee928e50) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/btr/btr0cur.cc:1931
