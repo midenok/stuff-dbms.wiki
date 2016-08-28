@@ -412,7 +412,7 @@ Purge thread is awaken here:
 ```
 
 ### Commit mini-transaction
-#### UNDO record on INSER
+#### UNDO record on INSERT
 ```
 #0  mtr_commit (mtr=0x7fadee928330) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/mtr/mtr0mtr.cc:315
 #1  0x0000000000c38a51 in trx_undo_assign_undo (trx=0x7fadc4cc3678, type=1) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0undo.cc:1811
