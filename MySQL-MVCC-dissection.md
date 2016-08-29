@@ -614,13 +614,29 @@ update undo log segment from the rseg slot if it is too big for reuse. */
 ##### J.Cole:
 > As each transaction is committed, its history is linked into this global history list in transaction serialization (commit) order. The history list is used primarily for cleaning up after a transaction, once no existing read view still needs its history (all other transactions have completed).
 
+#### trx_purge_truncate_history
+> Removes unnecessary history data from rollback segments. NOTE that when this
+function is called, the caller must not have any latches on undo log pages! */
+
+* called from `srv_purge_coordinator_thread->srv_do_purge->trx_purge(truncate = true)->trx_purge_truncate`
+
+#### trx_purge_truncate_rseg_history
+> Removes unnecessary history data from a rollback segment. */
+
+* called from `trx_purge_truncate_history`
+
 #### trx_purge_free_segment
 > Frees an undo log segment which is in the history list. Cuts the end of the
 history list at the youngest undo log in this segment. */
 
+* called from `trx_purge_truncate_rseg_history`
+* is not called on single UPDATE
+
 #### trx_undo_free_page
 > Frees an undo log page that is not the header page.
 @return	last page number in remaining log */
+
+* is not called on single UPDATE
 
 ### Objects
 #### trx_sys (global object)
