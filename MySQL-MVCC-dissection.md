@@ -639,4 +639,7 @@ When repeated update occurs on same record within the scope of single transactio
 * [The basics of InnoDB space file layout](https://blog.jcole.us/2013/01/03/the-basics-of-innodb-space-file-layout/)
 * [Diagrams for InnoDB data structures and behaviors (GitHub)](https://github.com/jeremycole/innodb_diagrams)
 * [A parser for InnoDB file formats, in Ruby (GitHub)](https://github.com/jeremycole/innodb_ruby/)
-* [What Is InnoDB History List Length?](https://www.vividcortex.com/blog/2015/07/20/what-is-innodb-history-list-length/)
+* [The basics of the InnoDB undo logging and history system](https://blog.jcole.us/2014/04/16/the-basics-of-the-innodb-undo-logging-and-history-system/)
+* [Innodb transaction history often hides dangerous ‘debt’](https://www.percona.com/blog/2014/10/17/innodb-transaction-history-often-hides-dangerous-debt/)
+* [Innodb undo segment size and transaction isolation](https://www.percona.com/blog/2011/01/12/innodb-undo-segment-siz-and-transaction-isolation/)
+* [SOME FUN WITH MYSQL’S HISTORY LIST](https://www.pythian.com/blog/some-fun-around-mysql-history-list/)
