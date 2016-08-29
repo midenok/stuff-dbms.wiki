@@ -639,3 +639,4 @@ When repeated update occurs on same record within the scope of single transactio
 * [The basics of InnoDB space file layout](https://blog.jcole.us/2013/01/03/the-basics-of-innodb-space-file-layout/)
 * [Diagrams for InnoDB data structures and behaviors (GitHub)](https://github.com/jeremycole/innodb_diagrams)
 * [A parser for InnoDB file formats, in Ruby (GitHub)](https://github.com/jeremycole/innodb_ruby/)
+* [What Is InnoDB History List Length?](https://www.vividcortex.com/blog/2015/07/20/what-is-innodb-history-list-length/)
