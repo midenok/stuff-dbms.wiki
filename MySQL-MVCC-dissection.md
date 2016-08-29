@@ -585,6 +585,9 @@ update undo log segment from the rseg slot if it is too big for reuse. */
 					transactions */
 ```
 
+##### J.Cole:
+> As each transaction is committed, its history is linked into this global history list in transaction serialization (commit) order. The history list is used primarily for cleaning up after a transaction, once no existing read view still needs its history (all other transactions have completed).
+
 #### trx_purge_free_segment
 > Frees an undo log segment which is in the history list. Cuts the end of the
 history list at the youngest undo log in this segment. */
