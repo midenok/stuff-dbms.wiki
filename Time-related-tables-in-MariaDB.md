@@ -7,7 +7,7 @@ For now for simplicity reason let us leave beyond the scope of investigation any
 ### System versioned tables
 There are two possible approaches to implement system versioning:
 
-1. **simple method** as assumed by TR. The versioning is implemented as additional rows, records are timestamped by System time which becomes part of Primary key.
+1. **simple method** that was depicted by TR: the versioning is implemented as additional rows, records are timestamped by System time which becomes part of Primary key.
 2. **complicated method** by implementing history records in separate History segment.
 
 For now let us leave simple method for later examination and look more closely on complicated method.
