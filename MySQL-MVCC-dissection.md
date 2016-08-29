@@ -618,7 +618,13 @@ update undo log segment from the rseg slot if it is too big for reuse. */
 > Removes unnecessary history data from rollback segments. NOTE that when this
 function is called, the caller must not have any latches on undo log pages! */
 
-* called from `srv_purge_coordinator_thread->srv_do_purge->trx_purge(truncate = true)->trx_purge_truncate`
+* called from:
+```
+trx_purge_truncate
+trx_purge(truncate = true)
+srv_do_purge
+srv_purge_coordinator_thread
+```
 
 #### trx_purge_truncate_rseg_history
 > Removes unnecessary history data from a rollback segment. */
