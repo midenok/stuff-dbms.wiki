@@ -1,5 +1,5 @@
 ## Requirements definition
-### [SQL Support for Time-Related Information](http://jtc1sc32.org/doc/N2401-2450/32N2439-text_for_ballot-PDTR_19075-2.pdf)
+### Technical Report: [SQL Support for Time-Related Information](http://jtc1sc32.org/doc/N2401-2450/32N2439-text_for_ballot-PDTR_19075-2.pdf)
 
 ## Implementation draft
 For now for simplicity reason let us leave beyond the scope of investigation any other types of versioning except for **system versioning**.
