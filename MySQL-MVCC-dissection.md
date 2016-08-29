@@ -576,6 +576,23 @@ that there is a small chance that the purge thread stays suspended
 (we do not protect our check with the srv_sys_t:mutex and the
 purge_sys->latch, for performance reasons). */
 
+#### trx_purge_add_update_undo_to_history
+> Adds the update undo log as the first log in the history list. Removes the
+update undo log segment from the rseg slot if it is too big for reuse. */
+
+```
+#define	TRX_RSEG_HISTORY	8	/* The update undo logs for committed
+					transactions */
+```
+
+#### trx_purge_free_segment
+> Frees an undo log segment which is in the history list. Cuts the end of the
+history list at the youngest undo log in this segment. */
+
+#### trx_undo_free_page
+> Frees an undo log page that is not the header page.
+@return	last page number in remaining log */
+
 ### Objects
 #### trx_sys (global object)
 > The transaction system
