@@ -493,6 +493,32 @@ Purge thread is awaken here:
 #18 0x00007f266fc8fb5d in clone () at ../sysdeps/unix/sysv/linux/x86_64/clone.S:109
 ```
 
+### History List
+#### UPDATE
+```
+#0  trx_purge_add_update_undo_to_history (trx=0x7f4a1106e678, undo_page=0x7f4a29f58000 "\"\230%\022", mtr=0x7f4a3a5065c0) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0purge.cc:217
+#1  0x0000000000c38ddc in trx_undo_update_cleanup (trx=0x7f4a1106e678, undo_page=0x7f4a29f58000 "\"\230%\022", mtr=0x7f4a3a5065c0) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0undo.cc:1934
+#2  0x0000000000c2f8fa in trx_write_serialisation_history (trx=0x7f4a1106e678, mtr=0x7f4a3a5065c0) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0trx.cc:1225
+#3  0x0000000000c30a6f in trx_commit_low (trx=0x7f4a1106e678, mtr=0x7f4a3a5065c0) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0trx.cc:1626
+#4  0x0000000000c30b34 in trx_commit (trx=0x7f4a1106e678) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0trx.cc:1673
+#5  0x0000000000c31501 in trx_commit_for_mysql (trx=0x7f4a1106e678) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/trx/trx0trx.cc:1937
+#6  0x0000000000a89d62 in innobase_commit_low (trx=0x7f4a1106e678) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/handler/ha_innodb.cc:4579
+#7  0x0000000000a8a060 in innobase_commit_ordered_2 (trx=0x7f4a1106e678, thd=Reading in symbols for /home/midenok/src/mariadb/mariadb_10.2/sql/sql_class.cc...done.
+0x7f4a212ce070) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/handler/ha_innodb.cc:4723
+#8  0x0000000000a8a46a in innobase_commit (hton=0x7f4a37858f70, thd=0x7f4a212ce070, commit_trx=false) at /home/midenok/src/mariadb/mariadb_10.2/storage/xtradb/handler/ha_innodb.cc:4860
+#9  0x00000000008c75c8 in commit_one_phase_2 (thd=0x7f4a212ce070, all=false, trans=0x7f4a212d1198, is_real_trans=true) at /home/midenok/src/mariadb/mariadb_10.2/sql/handler.cc:1555
+#10 0x00000000008c74c4 in ha_commit_one_phase (thd=0x7f4a212ce070, all=false) at /home/midenok/src/mariadb/mariadb_10.2/sql/handler.cc:1536
+#11 0x00000000008c6d9e in ha_commit_trans (thd=0x7f4a212ce070, all=false) at /home/midenok/src/mariadb/mariadb_10.2/sql/handler.cc:1403
+#12 0x00000000007ce562 in trans_commit_stmt (thd=0x7f4a212ce070) at /home/midenok/src/mariadb/mariadb_10.2/sql/transaction.cc:434
+#13 0x0000000000688e8d in mysql_execute_command (thd=0x7f4a212ce070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:5715
+#14 0x000000000068d168 in mysql_parse (thd=0x7f4a212ce070, rawbuf=0x7f4a11022088 "update t set b = 5", length=18, parser_state=0x7f4a3a507fa0) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:7314
+#15 0x000000000067b634 in dispatch_command (command=COM_QUERY, thd=0x7f4a212ce070, packet=0x7f4a212d4071 "update t set b = 5", packet_length=18) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:1486
+#16 0x000000000067a341 in do_command (thd=0x7f4a212ce070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_parse.cc:1107
+#17 0x00000000007b8c4c in do_handle_one_connection (thd_arg=0x7f4a212ce070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_connect.cc:1350
+#18 0x00000000007b898c in handle_one_connection (arg=0x7f4a212ce070) at /home/midenok/src/mariadb/mariadb_10.2/sql/sql_connect.cc:1262
+#19 0x00007f4a38db56fa in start_thread (arg=0x7f4a3a509700) at pthread_create.c:333
+#20 0x00007f4a38462b5d in clone () at ../sysdeps/unix/sysv/linux/x86_64/clone.S:109
+```
 
 ## Code notes
 ### Functions
