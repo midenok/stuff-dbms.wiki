@@ -643,6 +643,27 @@ history list at the youngest undo log in this segment. */
 @return	last page number in remaining log */
 
 * is not called on single UPDATE
+* call stacks:
+```
+trx_undo_free_page
+trx_undo_truncate_start
+trx_purge_truncate_rseg_history
+```
+
+```
+trx_undo_free_page
+trx_undo_free_last_page_func
+trx_undo_report_row_operation
+```
+
+```
+trx_undo_free_page
+trx_undo_free_last_page_func
+trx_undo_truncate_end
+trx_roll_try_truncate
+trx_roll_pop_top_rec_of_trx
+row_undo
+```
 
 ### Objects
 #### trx_sys (global object)
