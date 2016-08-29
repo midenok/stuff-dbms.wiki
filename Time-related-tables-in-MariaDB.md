@@ -10,7 +10,7 @@ There are two possible approaches to implement system versioning:
 1. **simple method** as assumed by TR. The versioning is implemented as additional rows, records are timestamped by System time which becomes part of Primary key.
 2. **complicated method** by implementing history records in separate History segment.
 
-For now let's leave simple method for later examination and look more closely on complicated method.
+For now let us leave simple method for later examination and look more closely on complicated method.
 
 ### Open questions
 What are the reasons to choose **method 2** over **method 1**?
