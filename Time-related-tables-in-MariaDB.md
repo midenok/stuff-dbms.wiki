@@ -31,4 +31,4 @@ The following should be considered for implementation:
 8. On historical SELECT for each found index record if Table is system-versioned and there is historical row and its System Timestamp is later or equal to SELECT timestamp then search history for least later version after SELECT timestamp. Otherwise ignore history and behave like usual Consistent Read.
 
 ## Conclusion
-*Method 2* looks too complicated for first implementation. Moreover there is no solid justification for choosing it over *method 1*. Probably it would be more wise to start with *method 1* and in the process of implementation collect more knowledge related to *method 2*.
+**Method 2** looks too complicated for first implementation. Moreover there is no solid justification for choosing it over **method 1**. Probably it would be more wise to start with **method 1** and in the process of implementation collect more knowledge related to **method 2**.
