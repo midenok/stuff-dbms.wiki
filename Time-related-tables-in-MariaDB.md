@@ -20,12 +20,8 @@ The following should be considered for implementation:
 
 1. Additional *History segment* in tablespace for holding historical rows;
 2. Additional property for Tables that will mark them as *system-versioned*;
-3. System-versioned Tables receive automatically *system timestamp field* for newly created rows;
-4. Additional *Prepare segment* in tablespace for preparing historical rows on transaction execution;
-5. Upon Transaction execution for system-versioned Tables any first change to Row triggers *rollback extraction*: it should extract consistent row value like usual rollback process would do. This "rolled back" row is added to Prepare segment as historical row.
-6. Upon Transaction commit 
-
-T1 started
-T2 started
-T1 updated row A
-T1 
+3. System-versioned Tables receive automatically *System Timestamp field* and *History pointer* for newly created rows;
+4. Transaction have additional *Prepare buffers* for preparing historical rows on transaction execution;
+5. Upon Transaction execution for system-versioned Tables any first change to Row triggers *rollback extraction*: it should extract consistent row value like usual rollback process would do. This "rolled back" row is added to Prepare buffer as historical row. Changed Row receives History pointer pointing to historical row. Pointer to changed Row is remembered in *array of changed records*;
+6. Upon Transaction commit for each Prepare buffer get array of changed records and update their System Timestamp field. Historical rows from Prepare buffer are copied to History segment;
+7. Before History segment is flushed to disk, all corresponding REDO records are flushed to Redo log.
