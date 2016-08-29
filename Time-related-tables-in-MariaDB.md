@@ -8,12 +8,15 @@ For now let's leave for simplicity reasons any other types of versioning except 
 There are two possible approaches to implement system versioning:
 
 1. simple method as assumed by TR. The versioning is implemented as additional rows, records are timestamped by System time which becomes part of Primary key.
-2. sophisticated method by implementing history records in separate History segment.
+2. complicated method by implementing history records in separate History segment.
 
-For now let's leave simple method beyond the scope of examination.
+For now let's leave simple method for later examination and look closely on complicated method.
 
 #### Open questions
 What are the reasons to choose method 2. over method 1.?
+
+Possible advantages of method 2.:
+1. Separate data segment for history brings possibility to organize data storage in historical manner where early data can be backed up and removed from working system.
 
 #### System versioning in History segment
 The following should be considered for implementation:
