@@ -1,0 +1,31 @@
+## Requirements definition
+### [SQL Support for Time-Related Information](http://jtc1sc32.org/doc/N2401-2450/32N2439-text_for_ballot-PDTR_19075-2.pdf)
+
+## Implementation draft
+For now let's leave for simplicity reasons any other types of versioning except **system versioning**.
+ 
+### System versioned tables
+There are two possible approaches to implement system versioning:
+
+1. simple method as assumed by TR. The versioning is implemented as additional rows, records are timestamped by System time which becomes part of Primary key.
+2. sophisticated method by implementing history records in separate History segment.
+
+For now let's leave simple method beyond the scope of examination.
+
+#### Open questions
+What are the reasons to choose method 2. over method 1.?
+
+#### System versioning in History segment
+The following should be considered for implementation:
+
+1. Additional *History segment* in tablespace for holding historical rows;
+2. Additional property for Tables that will mark them as *system-versioned*;
+3. System-versioned Tables receive automatically *system timestamp field* for newly created rows;
+4. Additional *Prepare segment* in tablespace for preparing historical rows on transaction execution;
+5. Upon Transaction execution for system-versioned Tables any first change to Row triggers *rollback extraction*: it should extract consistent row value like usual rollback process would do. This "rolled back" row is added to Prepare segment as historical row.
+6. Upon Transaction commit 
+
+T1 started
+T2 started
+T1 updated row A
+T1 
