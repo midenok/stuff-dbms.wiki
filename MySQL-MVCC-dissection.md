@@ -634,6 +634,13 @@ srv_do_purge
 srv_purge_coordinator_thread
 ```
 
+Does truncate each 128th time:
+```
+   3435                 n_pages_purged = trx_purge(
+   3436                         n_use_threads, srv_purge_batch_size,
+   3437                         (++count % TRX_SYS_N_RSEGS) == 0);
+```
+
 #### trx_undo_free_page
 > Frees an undo log page that is not the header page.
 @return	last page number in remaining log */
