@@ -16,6 +16,7 @@ Build is very easy. Any build commands work from _any_ working directory. Here a
 
 * prepare, prepare_sn, prepare_snow: run configure stage of CMake (some -D option sets for cmake)
 * nprepare, nprepare2, nprepare3, clprepare: equivalent of the above, only for Ninja instead of Make
+* cmake: easy wrapper for CMake
 * make, makez: build source
 
 Now in detail.
@@ -23,7 +24,7 @@ Now in detail.
 #### prepare
 Configures debug build. Any prepare* command can get some additional compilation flags from `~/compiler_flags` and `~/profile_flags` if any exist (remember ~ is bush directory now). Any prepare* command can take plugin list to exclude from `~/plugin_exclude`.
 
-Build directory location is taken from `$build`, it defaults to `~/build`.
+Build directory location is taken from `$build`, it defaults to `~/build`. Any additional parameters supplied to `prepare` are passed to `cmake`.
 
 ### prepare_sn
 Just some dirty command to experiment with SNOW builds. It was based on inital settings supplied from SNOW.
@@ -32,7 +33,7 @@ Just some dirty command to experiment with SNOW builds. It was based on inital s
 SNOW release build how it should look finally.
 
 ### nprepare
-Equivalent for `prepare` using Ninja build system. It is recommended to use Ninja instead of Make during the experimentation. Use Make only for testing final result. Just alias of:
+Equivalent for `prepare` using Ninja build system. It is recommended to use Ninja instead of Make all time during the work as Make is slower and buggy. Use Make only for testing final result. Just alias of:
 
 ```
 ninja_opts prepare
@@ -61,7 +62,13 @@ ninja_clang_opts prepare
 
 ### make, makez
 
-`make` just builds source in previously prepared build directory. 
+`make` just builds previously prepared build directory. This command is wrapper over GNU Make and Ninja, so use it for both build systems. If there is something to build in current directory the current directory is used, otherwise directory under location of `$build` is used (`~/build`). Any parameters supplied to bush `make` are passed to GNU make command (or ninja).
 
+`makez` is alias of
 
-### 
+```
+make -j$(nproc)
+```
+
+and uses maximum number of processors in the system.
+
