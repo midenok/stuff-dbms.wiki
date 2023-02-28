@@ -94,3 +94,15 @@ Database location
 Temporary files
 #### ~/log
 Log files (for running mtr tests)
+### Examples of usage
+#### Build and run debug
+```
+clprepare
+makez install
+initdb
+rund
+```
+Then Ctrl+C and put any breakpoints, etc.
+#### Check release build
+```
+(clprepare3 && makez -v install && mp -q) 2>&1 | tee ~/log/build.log
