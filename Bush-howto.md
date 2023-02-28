@@ -79,7 +79,7 @@ Initializes server database under `~/data`
 
 #### run, runrr, rund
 
-Run server instance under `~/data`. `runrr` runs it under `rr`, `rund` under `gdb`.
+Run server instance under `~/data`. `runrr` runs it under `rr`; `rund` runs it under `gdb`.
 
 #### Easy wrappers `git`, `cmake`
 `git` works from any current working directory. If it is not inside the source tree then `$src` is used (`~/src`). Same applies for `cmake`, but for `$build`. Note you don't have to specify the source location for `cmake`.
