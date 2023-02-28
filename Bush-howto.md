@@ -12,7 +12,7 @@ bush 10.4
 This recovers your existing screen session for 10.4 bush and disconnects it from other terminal (if any).
 
 ### What can you do under bush
-Build is very easy. Any build commands work from _any_ working directory. Here are some commands related to build:
+Build is very easy. Any build commands work from _any_ working directory! Here are some commands related to build:
 
 * prepare, prepare_sn, prepare_snow: run configure stage of CMake (some -D option sets for cmake)
 * nprepare, nprepare2, nprepare3, clprepare: equivalent of the above, only for Ninja instead of Make
