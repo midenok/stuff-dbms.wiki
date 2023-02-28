@@ -18,6 +18,8 @@ Build is very easy. Any build commands work from _any_ working directory. Here a
 * nprepare, nprepare2, nprepare3, clprepare: equivalent of the above, only for Ninja instead of Make
 * cmake: easy wrapper for CMake
 * make, makez: build source
+* initdb: initalize database
+* run, runrr, rund: run server
 
 Now in detail.
 
@@ -26,49 +28,69 @@ Configures debug build. Any prepare* command can get some additional compilation
 
 Build directory location is taken from `$build`, it defaults to `~/build`. Any additional parameters supplied to `prepare` are passed to `cmake`.
 
-### prepare_sn
+#### prepare_sn
 Just some dirty command to experiment with SNOW builds. It was based on inital settings supplied from SNOW.
 
-### prepare_snow
+#### prepare_snow
 SNOW release build how it should look finally.
 
-### nprepare
+#### nprepare
 Equivalent for `prepare` using Ninja build system. It is recommended to use Ninja instead of Make all time during the work as Make is slower and buggy. Use Make only for testing final result. Just alias of:
 
 ```
 ninja_opts prepare
 ```
 
-### nprepare2
+#### nprepare2
 Equivalent for `prepare_sn` using Ninja build system. Alias of:
 
 ```
 ninja_opts prepare_sn
 ```
 
-### nprepare3
+#### nprepare3
 Equivalent for `prepare_snow` using Ninja build system. Alias of:
 
 ```
 ninja_opts prepare_snow
 ```
 
-### clprepare
+#### clprepare
 Equivalent for `prepare` using Ninja build system and clang. Alias of:
 
 ```
 ninja_clang_opts prepare
 ```
 
-### make, makez
+#### make, makez
 
 `make` just builds previously prepared build directory. This command is wrapper over GNU Make and Ninja, so use it for both build systems. If there is something to build in current directory the current directory is used, otherwise directory under location of `$build` is used (`~/build`). Any parameters supplied to bush `make` are passed to GNU make command (or ninja).
 
 `makez` is alias of
-
 ```
 make -j$(nproc)
 ```
+which uses maximum number of processors in the system.
 
-and uses maximum number of processors in the system.
+#### initdb
 
+Initializes server database under `~/data`
+
+#### run, runrr, rund
+
+Run server instance under `~/data`. `runrr` runs it under `rr`, `rund` under `gdb`.
+
+### Typical locations of bush
+
+#### ~/src
+Source working tree, pointed by `$src`
+#### ~/build
+Build directory, pointed by `$build`
+#### ~/build/opt
+Installation directory, pointed by `$opt`
+#### ~/data
+Database location
+#### ~/tmp
+Temporary files
+#### ~/log
+Log files (for running mtr tests)
