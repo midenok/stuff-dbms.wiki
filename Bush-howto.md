@@ -104,5 +104,7 @@ rund
 ```
 Then Ctrl+C and put any breakpoints, etc.
 #### Check release build
+Assuming you already have `~/data` initialized with `initdb`:
 ```
-(clprepare3 && makez -v install && mp -q) 2>&1 | tee ~/log/build.log
+(nprepare3 && makez -v install && mp -q) 2>&1 | tee ~/log/build.log
+```
