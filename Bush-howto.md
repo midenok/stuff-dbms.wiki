@@ -106,8 +106,10 @@ Database location
 Temporary files
 #### ~/log
 Log files (for running mtr tests)
+
 ### A note on linked install
-Running `make install` does not copy binaries but instead makes symbolic links, this is done via [ln-install wrapper](https://github.com/midenok/ln-install).
+Running `make install` does not copy binaries but instead makes symbolic links, this is done via [ln-install wrapper](https://github.com/midenok/ln-install). F.ex. you changed some source file, you just run `makez` and you can already test your instance.
+
 ### Examples of usage
 #### Build and run debug
 ```
