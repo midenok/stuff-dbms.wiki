@@ -16,10 +16,11 @@ Build is very easy. Any build commands work from _any_ working directory. Here a
 
 * prepare, prepare_sn, prepare_snow: run configure stage of CMake (some -D option sets for cmake)
 * nprepare, nprepare2, nprepare3, clprepare: equivalent of the above, only for Ninja instead of Make
-* cmake: easy wrapper for CMake
 * make, makez: build source
 * initdb: initalize database
 * run, runrr, rund: run server
+* cmake, git: easy wrappers for CMake, git
+* cmgrep: explore CMakeCache.txt easily
 
 Now in detail.
 
@@ -80,6 +81,17 @@ Initializes server database under `~/data`
 
 Run server instance under `~/data`. `runrr` runs it under `rr`, `rund` under `gdb`.
 
+#### Easy wrappers `git`, `cmake`
+`git` works from any current working directory. If it is not inside the source tree then `$src` is used (`~/src`). Same applies for `cmake`, but for `$build`. Note you don't have to specify the source location for `cmake`.
+
+#### cmgrep
+Do `grep -i` on `$build/CMakeCache.txt`:
+``` 
+cmgrep ()
+{
+    grep -i "$@" "${build}/CMakeCache.txt"
+}
+```
 ### Typical locations of bush
 
 #### ~/src
@@ -108,3 +120,5 @@ Assuming you already have `~/data` initialized with `initdb`:
 ```
 (nprepare3 && makez -v install && mp -q) 2>&1 | tee ~/log/build.log
 ```
+### How to explore bush
+Use `type` to look what any command does. See `~/env.sh` for more commands.
